@@ -40,3 +40,15 @@ What the seaside field (A00, the Starting Beach and the Town of the Fishermen) d
 The water does not scroll: A00's palette cycle `FUN_80115B88` (descriptors at 0x80147D84) reloads CLUT rows. Over 21
 frames of the opening the CLUT rows at x 1008 that changed were 210, 221-222, 226-229 and 231-235 (the foam 210, the
 seabed 233, the water surface 235) and 253-255 (palettes 3-5 over the backdrop's CLUT base; its map draws palette 5).
+
+## Where Tomba can be in the water
+
+A00's two water floors (`hazard-falls.md`) are the waterfall cave's pools, not the sea: sector 22 (x 14272..15039,
+z 7296..11135) and sector 34 (x 16192..19967, z 7168..10943), floor y -128. The sea edges of `TombaTick_hazardFloor`
+are sectors 0x1D and 0x1F (`G+0x2A` is the sector), the cliffs above that cave. No sector covers the open sea: the
+start beach is sector 1, a straight run x 3200..14399 at z 3968 with Tomba on the cliff top at y -883, and its x 3200
+end holds him (a jump off it carries him to x 3200 and back onto the cliff).
+
+The layer table at `*0x1F8001C8` (0x8019F3FC in A00) holds 50 sectors. Each record's first four halfwords are a run
+from (x0, z0) to (x1, z1); the fifth is its heading (16384 a quarter turn, matching the run's direction) and the sixth
+packs neighbour sectors as bytes (sector 21: 0x1416, 20 and 22).
