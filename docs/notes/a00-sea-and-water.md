@@ -22,6 +22,15 @@ What the seaside field (A00, the Starting Beach and the Town of the Fishermen) d
   World Y points down, so the surface lies 768 units above the seabed. Each record maps one whole texture tile (62x63
   texels) onto its own quad, about 470 to 700 units a side; the UVs follow no world lattice. Records sit in the area data
   (0x801A0000-0x801F0000 in the opening's RAM).
+  The surface's corner colours are 0x80 inside a patch and 0 on its outer corners, so the water fades out into the
+  backdrop where its records end; the seabed's are mostly 0x40-0x50, 0x10 at the rims. In the town state 99 surface
+  records (78 GT4, 21 GT3) span x 25..21292, z 1833..12541; the patch at x 0..3200, z 1800..7000 is the opening shore's.
+- **Ground list slots.** entityLoop reads a 16-bit index list into a table; `table + index * 4` is the slot itself: a
+  counts word (GT3 count in bits 0-7, GT4 count in bits 16-23) followed by the GT3 records, then the GT4 records.
+  GT3, 36 bytes: +0 rgb0 | code, +4 rgb1/rgb2 packed (rgb1 = w & 0xF0F0F0, rgb2 = (w << 4) & 0xF0F0F0), +8 uv0 | clut,
+  +12 uv1 | tpage, +16 xy0, +20 z0 | z1, +24 xy1, +28 xy2, +32 z2 | uv2.
+  GT4, 44 bytes: +0 rgb0/rgb1 packed, +4 rgb2/rgb3 packed, +8 uv0 | clut, +12 uv1 | tpage, +16 uv2 | uv3, +20 xy0,
+  +24 z0 | z1, +28 xy1, +32 xy2, +36 z2 | z3, +40 xy3.
 - **Pools.** The pool under the waterfall in the town is the same water surface (CLUT 0x3AFF, u 0-62 v 72-135, B+F)
   over its own floor, from the same entityLoop.
 - **Waterfall foam.** Page (960,0), CLUT (1008,210), u 128-190 v 72-135, B+F.
