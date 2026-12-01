@@ -27,3 +27,4 @@ ActorZonedAttacker_typeInit = 0x80140544; // type:func
 ActorZonedAttacker_idleTick = 0x80144B50; // type:func
 OverlayGt3Gt4_submitBlock = 0x80146478; // type:func
 Assembly_viewGate = 0x80130AC4; // type:func
+A00_paletteCycle = 0x80115B88; // type:func
