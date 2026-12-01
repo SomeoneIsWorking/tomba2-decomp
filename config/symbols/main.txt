@@ -594,3 +594,6 @@ Tomba_airActions = 0x80057C08; // type:func
 Tomba_runSpeed = 0x80055FBC; // type:func
 Subscreen_open = 0x8007AC6C; // type:func
 g_Subscreen = 0x80100660; // 0x30-byte field subscreen state (docs/notes/field-subscreen.md)
+Tomba_clearWithWeapons = 0x8007A810; // type:func
+g_TombaWeaponNodes = 0x80100690; // 4 nodes of 0x108 (the 0x108 node layout), drawn by the W4 walk; Tomba_clearWithWeapons zeroes them with Tomba
+g_TombaWeaponFree = 0x800F273C; // free-list head of g_TombaWeaponNodes
