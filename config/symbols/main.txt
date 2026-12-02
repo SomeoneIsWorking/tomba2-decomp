@@ -311,6 +311,7 @@ Spawn_poolSpawn = 0x80079F90; // type:func
 Spawn_despawn = 0x8007A624; // type:func
 Spawn_dispatch = 0x8007A980; // type:func
 GraphicsBind_recordAlloc = 0x8007AAE8; // type:func
+GraphicsBind_recordFree = 0x8007ADDC; // type:func
 ObjectList_walkList2 = 0x8007B008; // type:func
 TransitionState3_walkOnce = 0x8007B04C; // type:func
 Pool_init = 0x8007B18C; // type:func
