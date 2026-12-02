@@ -619,3 +619,5 @@ Tomba_floorTangent = 0x80049674; // type:func
 Tomba_snapToRun = 0x80055D5C; // type:func
 Tomba_junctionTurn = 0x800559F4; // type:func
 CutsceneCamera_fieldSetup = 0x8006EA7C; // type:func
+BillboardKind_apply = 0x8004A828; // type:func
+RecordList_draw = 0x8004CC88; // type:func
