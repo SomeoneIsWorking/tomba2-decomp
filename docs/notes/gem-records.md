@@ -41,3 +41,10 @@ holds a round brilliant cut in six turns at u 0-143.
 `Render_billboardEmit` builds each sprite's corners with 0x8003B220 from the animation particle: +0xE/+0xF s8 the
 offset, +0xA/+0xB u8 the width and height, all times 5 view units, at z 0, under the composed matrix whose rotation
 is only RotZ(node+0x5A) and whose translation is the camera times the record's position.
+
+## Spawned gems
+
+A gem that pops out of a chest or a drum post is an item actor, not a record: behaviour `0x8004C238` runs
+`BillboardKind_apply` on itself in its first state with its kind at node+3, so a gem actor carries kind 4-10 and that
+kind's CLUT at node+0x5C. Its render type 0x11 sends it to `Render_billboardCompose2` from both object walks
+(`0x8003BCF4`, `0x8003BF00`). Read live in A00 on 2026-12-02 (node 0x800EE268, kind 4, CLUT 0x2B1F).
