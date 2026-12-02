@@ -33,3 +33,11 @@ it stays hidden. Showing advances part 0's spin (+16 at `rec + 0xC`).
 `FUN_8003CCA4` unless Tomba is in sector 1 with x (`0x1F800160`) below 0x2A95; then it draws the four ropes, each
 from a deck corner (part 0 or the last part, x ± 0xEB) to a fixed anchor at y/z (0xF894, 0x1130) or (0xF736, 0x16AC),
 through `FUN_80134064`.
+
+## `FUN_8013FAE0` (`Ground_cellVisible`)
+
+The ground grid's own visibility test, called by `Ground_gatherCells` `0x8013F4DC` for each cell its view triangle
+covers. `g_GroundCellBits` `0x8014C804` points at one byte per cell, rows of 0x34 cells by z; bits 4-7 say which view
+groups draw the cell. It returns the cell's byte masked with `g_GroundViewGroup` `0x8014C800` shifted left 4, so a
+cell draws only when the current view group's bit is set. From the cliff top in sector 27, the town's cells carry no
+bit of the cliff's group, so the town ground stays undrawn however long the triangle is.
