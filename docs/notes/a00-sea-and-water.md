@@ -43,12 +43,9 @@ seabed 233, the water surface 235) and 253-255 (palettes 3-5 over the backdrop's
 
 ## Where Tomba can be in the water
 
-A00's two water floors (`hazard-falls.md`) are the waterfall cave's pools, not the sea: sector 22 (x 14272..15039,
-z 7296..11135) and sector 34 (x 16192..19967, z 7168..10943), floor y -128. The sea edges of `TombaTick_hazardFloor`
-are sectors 0x1D and 0x1F (`G+0x2A` is the sector), the cliffs above that cave. No sector covers the open sea: the
-start beach is sector 1, a straight run x 3200..14399 at z 3968 with Tomba on the cliff top at y -883, and its x 3200
-end holds him (a jump off it carries him to x 3200 and back onto the cliff).
-
-The layer table at `*0x1F8001C8` (0x8019F3FC in A00) holds 50 sectors. Each record's first four halfwords are a run
-from (x0, z0) to (x1, z1); the fifth is its heading (16384 a quarter turn, matching the run's direction) and the sixth
-packs neighbour sectors as bytes (sector 21: 0x1416, 20 and 22).
+A00's water floors (`hazard-falls.md`) are the waterfall cave's pools, not the sea: sector 22 (x 14272..15039,
+z 7296..11135) and sector 34 (x 16192..19967, z 7168..10943), floor y -128 (and sector 17's 0xC101 lines at y -640).
+In sectors 0x1D and 0x1F `TombaTick_hazardFloor` makes y -2020 a water surface with no water line. No sector covers
+the open sea: the start beach is sector 1, a straight run x 3200..14399 at z 3968, whose neighbour bytes are 0/0, so
+its x 3200 end holds Tomba (`Collision_sectorRunEnd`). Sectors, runs, cells, lines, the camera and how swimming
+follows runs: `collision-sectors.md`.
