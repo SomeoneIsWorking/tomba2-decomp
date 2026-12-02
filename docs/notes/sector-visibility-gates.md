@@ -26,3 +26,10 @@ halfwords at sp + 0x10 + 8k before the tests run.
 `node[3]` 0: sector 31 with Tomba x below 8710, or sectors 26-30 with `0x800E7FC7` set, show it; otherwise
 `FUN_8007778C` (the object cull) decides. `node[3]` 1: sectors 23-27 with `0x800E7FC7` set show it; otherwise
 it stays hidden. Showing advances part 0's spin (+16 at `rec + 0xC`).
+
+## `FUN_801341E8` (rope bridge renderer)
+
+`FUN_8003BCF4`'s mode-0 arm for the rope bridge (type 1, behaviour `FUN_80134FD8`). It draws the bridge mesh through
+`FUN_8003CCA4` unless Tomba is in sector 1 with x (`0x1F800160`) below 0x2A95; then it draws the four ropes, each
+from a deck corner (part 0 or the last part, x ± 0xEB) to a fixed anchor at y/z (0xF894, 0x1130) or (0xF736, 0x16AC),
+through `FUN_80134064`.
