@@ -39,7 +39,7 @@ the first z cell. The last two columns are not bounded by the next column.
 - **Link** (8 bytes at links + 8 i): a leaf, or `0x4000 | sector`: a redirect to that sector (y window in b, c when
   picked by height; A00 sector 41 sends Tomba above y -2464 to sector 40).
 - **Line** (8 bytes at lines + 8 i): `{attribute, y, dy, tangent}`. Attribute bit 0 marks a floor; only floors are
-  read by the ground code (other attributes, bits 0x2..0x40 without bit 0, are not read there). `& 0xF00` is the
+  read by the ground code. Lines without bit 0 are walls (below). `& 0xF00` is the
   type, bit 0x8000 hazard, bits 12..14 the water kind (`hazard-falls.md`). y is the floor at the cell's entry edge, dy
   its rise across the cell (World Y points down). Lines in a cell are ordered bottom first.
 - **Tangent** (3 signed bytes at tangents + 3 i): the floor's direction (along X, Y, along Z) at length 64; flat ground
@@ -95,6 +95,23 @@ swap; `lo`/`hi` from the cell's c):
 - `Tomba_snapToRun` `0x80055D5C`: each tick (unless `G+0x16B`) `Collision_snapObjectToTerrain`, then
   `Collision_runHeading` into `G+0x140` and `0x1F800207` = `G+0x2A`.
 
+## Walls
+
+A wall is a line with bit 0 clear. `Collision_wallAhead` `0x800468AC`(node, d, dy, heading) and `Collision_wallSlide`
+`0x80045CAC` (the same probe, then the node is put against the wall) resolve the cell d ahead of the node at its
+y + dy, then `Collision_cellWalls` `0x8004602C`(mask) tests each line of the cell with `attribute & mask` through
+`Collision_wallLineTest` `0x800462E4`. The mask is the walk's direction against the run: 4 toward the run's high end
+(x1, z1), 8 toward its low end.
+
+- **Height.** With bit 0x80 clear the wall stands from y to y + dy (either order): a probe below it misses, a probe
+  above it passes. A jump that carries the probe over the top clears the wall.
+- **Edge.** Bit 0x40 puts the wall on the cell's high edge (along 63), bit 0x20 on its low edge; with both set the
+  probe is put past the cell. A walk is stopped by a wall on the edge it enters the cell through: 0x48 stops a walk
+  toward the low end, 0x24 one toward the high end.
+- **Fence.** A00 sector 1's first cell (x 3200..3263) holds `0x48` at y -704, dy -300: the beach fence, drawn at
+  x 3175..3200, stops Tomba walking toward x 3200 at x 3322, 300 units high, so a jump clears it.
+- **Swimming.** Mode 0x1D walks with the same probes, so a wall stops a swimmer too.
+
 ## Moving between sectors
 
 - Run ends: neighbour bytes (`Collision_sectorRunEnd`). In A00 almost every run is chained this way (sector 21:
@@ -142,6 +159,5 @@ for `G+0x6A`/`G+0x16C`. `TombaSwim_bob` `0x8010A33C` keeps y around the surface 
 
 ## Open
 
-- What reads non-floor lines (attribute bit 0 clear).
 - How mode 0x1D leaves the water (the exit test on `G+0x6A`).
 - A00 sector 1 also carries non-hazard water lines (0x1101/0x1201, cells 57-72); their use is not traced.

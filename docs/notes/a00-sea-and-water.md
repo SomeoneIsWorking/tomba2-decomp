@@ -25,6 +25,9 @@ What the seaside field (A00, the Starting Beach and the Town of the Fishermen) d
   The surface's corner colours are 0x80 inside a patch and 0 on its outer corners, so the water fades out into the
   backdrop where its records end; the seabed's are mostly 0x40-0x50, 0x10 at the rims. In the town state 99 surface
   records (78 GT4, 21 GT3) span x 25..21292, z 1833..12541; the patch at x 0..3200, z 1800..7000 is the opening shore's.
+- **Ground map.** `g_GroundMap` `*0x800ECF78`: s16 columns, s16 rows, then one s16 slot index per 0x280-unit cell,
+  cell (column, row) at `map + 4 + 2 * (column * rows + row)`, -1 for none (A00: 34 x 20). The grid gather
+  (`0x8013F4DC`) lists the slots of the cells it draws; the list's table (`list + 12`) is the map itself.
 - **Ground list slots.** entityLoop reads a 16-bit index list into a table; `table + index * 4` is the slot itself: a
   counts word (GT3 count in bits 0-7, GT4 count in bits 16-23) followed by the GT3 records, then the GT4 records.
   GT3, 36 bytes: +0 rgb0 | code, +4 rgb1/rgb2 packed (rgb1 = w & 0xF0F0F0, rgb2 = (w << 4) & 0xF0F0F0), +8 uv0 | clut,
