@@ -30,3 +30,4 @@ Assembly_viewGate = 0x80130AC4; // type:func
 A00_paletteCycle = 0x80115B88; // type:func
 TombaSwim_step = 0x8010A7F8; // type:func
 TombaSwim_bob = 0x8010A33C; // type:func
+RopeBridge_draw = 0x801341E8; // type:func
