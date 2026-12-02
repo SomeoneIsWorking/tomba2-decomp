@@ -12,12 +12,8 @@ marks a hazard floor; `& 0xF00` is its type: 0x100 and 0x200 water, 0x700 death.
 kind the area tick branches on. Type 0x500 is snow, only in areas 4 (`0x15xx`) and 5 (`0x25xx`): `Tomba_runSpeed`
 (`0x80055FBC`) cuts the start speed to an eighth and the brake to half there while the suit word `G+0x17E & 0x30`
 (no suit 0x10, Bird Clothes 0x20) is set. `0x800532A0` sends the same suits on type 0x500 with bits 12..15 = 4 to
-mode 0x35, but no area's grid has such a line. Floor lines live in the area's collision grid: the layer table at
-`*0x1F8001C8`: entry 0 is the sector count and sector s (1-based) is at the u16 halfword offset in entry s
-(`FUN_800490E4` scans them; `FUN_80048ECC` loads one). Each sector record `{x0, x1, z0, z1, ?, links, cells, cellLinks,
-lines, verts}` (offsets in halfwords from the record) followed by 4-byte rows `{first z cell, first cell}`, one per 64-unit X step from min(x0, x1), cells 64 units in Z
-from min(z0, z1) (`FUN_80047CBC`);
-a cell is `{tag, first line, line count, ?}`, a line `{attribute, y, slope, vertex}`.
+mode 0x35, but no area's grid has such a line. Floor lines live in the area's collision sectors
+(`collision-sectors.md`).
 
 Hazard floors at each area's entry 0 (sector, x, z, floor y):
 
