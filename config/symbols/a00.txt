@@ -31,3 +31,7 @@ A00_paletteCycle = 0x80115B88; // type:func
 TombaSwim_step = 0x8010A7F8; // type:func
 TombaSwim_bob = 0x8010A33C; // type:func
 RopeBridge_draw = 0x801341E8; // type:func
+Ground_gatherCells = 0x8013F4DC; // type:func
+Ground_cellVisible = 0x8013FAE0; // type:func
+g_GroundViewGroup = 0x8014C800; // type:u8
+g_GroundCellBits = 0x8014C804; // type:u32
