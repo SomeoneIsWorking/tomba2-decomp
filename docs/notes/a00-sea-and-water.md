@@ -49,3 +49,8 @@ In sectors 0x1D and 0x1F `TombaTick_hazardFloor` makes y -2020 a water surface w
 the open sea: the start beach is sector 1, a straight run x 3200..14399 at z 3968, whose neighbour bytes are 0/0, so
 its x 3200 end holds Tomba (`Collision_sectorRunEnd`). Sectors, runs, cells, lines, the camera and how swimming
 follows runs: `collision-sectors.md`.
+
+## Free RAM
+
+0x8014E944-0x80157000 is not read or written while A00 is resident: no static reference from MAIN or A00 and no store
+in a store watch across six A00 entries (2026-12-02).

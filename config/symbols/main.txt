@@ -528,6 +528,7 @@ g_PadCurrent = 0x800ECF54;
 g_PadPrevious = 0x800ECF56;
 g_Effects = 0x800EC188;
 g_Glyphs = 0x800ECB88;
+g_AreaSectorTable = 0x800ECF74;
 g_GeomTableGround = 0x800ECF80;
 g_TableBase = 0x800ECFB0;
 g_CopyScratch = 0x800ECFB4;
@@ -603,6 +604,7 @@ g_TombaWeaponFree = 0x800F273C; // free-list head of g_TombaWeaponNodes
 // Collision sectors and the path camera; docs/notes/collision-sectors.md.
 Collision_sectorFind = 0x800490E4; // type:func
 Collision_sectorLoad = 0x80048ECC; // type:func
+Collision_areaInit = 0x80048D3C; // type:func
 Collision_sectorProject = 0x80047778; // type:func
 Collision_sectorRunEnd = 0x80048FC4; // type:func
 Collision_cellPathOffset = 0x80048134; // type:func

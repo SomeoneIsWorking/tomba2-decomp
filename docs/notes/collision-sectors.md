@@ -54,6 +54,10 @@ swap; `lo`/`hi` from the cell's c):
 
 ## Functions
 
+- `Collision_areaInit` `0x80048D3C`: on each area's view setup (`0x800783DC`; skipped for area modes 2, 3, 7, 0x14,
+  0x15), `0x1F8001C8` = `g_AreaSectorTable` `0x800ECF74` (the table the area load left) and sector 1 loaded as
+  `Collision_sectorLoad` does. It and `Collision_sectorLoad` order the run's ends with unsigned compares, so a
+  coordinate below 0 breaks `1AA`-`1B0`: every run lies at x, z >= 0.
 - `Collision_gridSetup` `0x80049968`(s): table pointers for s: `0x1F8001CC` columns, `1D0` cells, `1D4` links,
   `1D8` lines, `1DC` tangents.
 - `Collision_sectorLoad` `0x80048ECC`(s): `0x1F8001FE` = s, `1B2`/`1B6` x0/x1, `1B4`/`1B8` z0/z1, `1BA` slope,
@@ -104,6 +108,8 @@ swap; `lo`/`hi` from the cell's c):
   turn heading `0x1F8001A0/1A2` from that sector's run (+0x800 when tag bit 4 is clear, +0x800 more for side 1);
   modes 0xA/0xB walk Tomba onto it. A00 sector 1's junctions: cells 22-23 (x 4608..4735) to sector 2, cells
   123-124 to sector 4, cell 174 (x 14336) to sector 16.
+- Pad left and right move toward a run's (x0, z0) and (x1, z1) ends, kept across a run end: A00's chains join one
+  run's low end to the next one's high end (sector 5 low 6, sector 6 high 5), so holding one direction carries on.
 - Nothing else leaves a run: there are no free X/Z walls; the run's extent and the cell grid are the edges.
 
 ## Camera
