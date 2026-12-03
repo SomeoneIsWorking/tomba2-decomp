@@ -624,6 +624,7 @@ Collision_wallLineTest = 0x800462E4; // type:func
 Collision_wallAhead = 0x800468AC; // type:func
 Tomba_floorProbeAt = 0x80049250; // type:func
 Tomba_floorTangent = 0x80049674; // type:func
+Tomba_surfaceMode = 0x800532A0; // type:func
 Tomba_snapToRun = 0x80055D5C; // type:func
 Tomba_junctionTurn = 0x800559F4; // type:func
 CutsceneCamera_fieldSetup = 0x8006EA7C; // type:func

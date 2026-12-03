@@ -88,7 +88,13 @@ swap; `lo`/`hi` from the cell's c):
 - `Tomba_groundCheck` `0x8005444C`: probes at 0 and ±`G+0x80` (half while grown), `G+0x29` the result, `G+0x6A`
   the attribute (cleared when only an edge probe found hazard water), `G+0x16C` the junction tag;
   `Tomba_floorTangent` `0x80049674` turns the tangent into `0x1F8001A0` (yaw) and `1A2` (pitch, to `G+0x142`) and
-  `G+0x48/0x4A/0x4C`.
+  `G+0x48/0x4A/0x4C`. Pitch is `Trig_ratan2(rise, sqrt(x² + z²))` of the tangent bytes, 4096 to the turn.
+- `Tomba_surfaceMode` `0x800532A0`(G): picks Tomba's surface mode `G+0x16A` from the floor attribute `G+0x6A`, type
+  `& 0xF00` and surface bits 12..15. Type 0, surface 3 (0x3001) is a slide: mode 14 - (pitch >> 7) once `|G+0x44|`
+  (speed) reaches 0x1500 or `|G+0x142|` (pitch) reaches 0xF0, about 21 degrees. Type 0, surface 2 is slippery (mode
+  4 - (pitch >> 7) while `G+0x147` is set, else speed halves). Surface 3 on types 1-3 and 5 is snow, only while
+  `0x800BF870 == 4` (mode 6); type 5 surface 4 is mode 8 for a suit with `G+0x17E & 0x30`. The mode indexes
+  `0x800A4478` by `(mode & 0xE) >> 1` for Tomba's state `G+5`. A00 has no floor of type 0 surface 2 or 3.
 - `Collision_floorAt` `0x800489E4`(node, y): project, query, then `Collision_floorBelow` `0x80048B30`: the highest
   floor not more than 128 above y.
 - `Collision_runHeading` `0x80049760`: `0x1F8001A0` = -atan2(z1 - z0, x1 - x0) & 0xFFF.
