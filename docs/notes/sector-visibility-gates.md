@@ -41,3 +41,8 @@ covers. `g_GroundCellBits` `0x8014C804` points at one byte per cell, rows of 0x3
 groups draw the cell. It returns the cell's byte masked with `g_GroundViewGroup` `0x8014C800` shifted left 4, so a
 cell draws only when the current view group's bit is set. From the cliff top in sector 27, the town's cells carry no
 bit of the cliff's group, so the town ground stays undrawn however long the triangle is.
+
+The gather's triangle is cast at the camera's yaw ± `0x800A3F94` (0x1C7, about 40 degrees), wider than the 4:3 frame's
+atan(160 / 350), about 24.6 degrees; the bits are what fit the ground to the frame. In A00's seaside field (view group 2,
+camera at cell 21.7, 12.6 looking down z), cells (18,5), (18,6) and (19,6), about 30 degrees right of the view axis,
+carry no bit of the group though the triangle covers them.
