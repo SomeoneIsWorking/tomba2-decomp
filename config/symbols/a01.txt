@@ -11,3 +11,5 @@ A01_ropeMode = 0x8010A530; // type:func
 Pulley_spawn = 0x80126608; // type:func
 PulleyRope_motion = 0x80129C70; // type:func
 PulleyRope_tick = 0x8012A454; // type:func
+LavaFloor_draw = 0x801311FC; // type:func
+A01_sceneryWalker = 0x80132358; // type:func
