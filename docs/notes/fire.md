@@ -1,0 +1,61 @@
+# Fire
+
+Where Tomba! 2 draws fire, for psx-tomba plan 0077 (better fire, goal G007). Read on 2026-12-06 from `MAIN.EXE` and
+`A01.BIN` with the decomp pipeline, and checked in the running port at area 1 (`warp 1/0`). Area 1 is the second
+region of the map screen (area -> region byte `0x800A55C8` -> name `0x800A2B64`): 0 The Starting Beach, 1-3 and 9
+Large Mine Underground, 4-5 Kujara Ranch, 6 Donglin Forest, 7 Circus Village, 8 Water Temple, 10-15 Evil Pig Battle.
+
+## Effect nodes
+
+Every flame is an effect node: the 0x34 nodes of 0x88 bytes at `0x800ED8D8` (pool 0 of `Spawn`), allocated by
+`Spawn_spawnAndInitBody` `0x8003116C` (a0 kind, a1 an optional s16 x/y/z place at +2/+6/+0xA, a2 the OT bias), which hands
+the node to `Effect_setKind` `0x80028E10`. The kind's high byte picks a table of {update, draw, data} triples: 0 MAIN's
+`0x800A20B4`, 1..0x16 a per-overlay table (2 is A01's `0x8013882C`); the low byte is the row. The node takes the update
+at +0x1C, the draw at +0x18, render-walk class 0x20 at +0x0B (the walk `0x8003C048` calls +0x18 for that class) and
+tag `row | 0x80` at +3 (MAIN rows keep the bare row).
+
+| field | what |
+|---|---|
+| +0x01 | drawn this frame (the update copies the parent's) |
+| +0x04 | state: 0 set up, 1 burning, 2 dying, 3 freed by `Spawn_despawn` `0x8007A624` |
+| +0x07 | sub-kind, set by the spawner |
+| +0x10 | the parent object, whose +0x10 points back at the node |
+| +0x2C, +0x2E, +0x30 | s16 world anchor x, y, z |
+| +0x32 | s16 OT bias, -50 for flames |
+| +0x34 | u16 width scale, u16 height scale (0x100 the frame as drawn) |
+| +0x3C, +0x40 | frame-script cursor and the next cursor the draw leaves |
+| +0x50 | frame table: one record list a frame |
+
+## A01's flames (kinds 0x201-0x203)
+
+- **Update** `Flame_tick` `0x8012E1B4`. State 0: script `0x8013881C` (bytes `00 01 02 03 04 05 06 87`: frames 0-6,
+  then 7 with the hold bit, after which the update restarts the script), frame table `0x801387FC` (large) when
+  sub-kind is 1 or 2, else `0x801387DC` (small), bias -50. State 1, every tick: the cursor steps, +1 copies the parent's
+  drawn flag, and unless the tag is 0x83 the scale pair is re-rolled: width 0x100, height base + (rand & 0x2F), base
+  0x100 for sub-kinds 0 and 3, 0x180 for 1, 0x200 otherwise. So a flame's frame changes every tick and its height
+  flickers by up to 18 % a tick. State 2: the height drops by 0x20 a tick to 0x60, then state 3 frees it.
+- **Draw** `0x800286CC` (psx-tomba `FxSpriteAnchored::AnimatedQuads`): the anchor through the scene camera (RTPS, DQA
+  6, so MAC0 is the scale), the scale pair times MAC0 >> 8, then `PackedMesh_screenQuads` `0x8002847C` stamps the frame's
+  records as screen quads around the anchor in the anchor's bucket, `(SZ3 >> 2) - 50` compressed.
+- **Frames.** Each frame is one 36-byte record: one 64x64 texel cell of a 4x2 sheet on texture page (960, 0) (texpage
+  word 0x002F, B+F), CLUT word 0x3F3F, every corner shaded 0x404040; corners x -32..32, y -48..23 (small) or x -47..47,
+  y -101..23 (large). The sheet's cells: u 0, 64, 128, 192; v 48 and 112.
+- **Spawners**, each a parent object's tick that hangs one flame on itself at its x, its y - 0x30, its z:
+  `0x8011B100` (0x201, or 0x202 sub-kind 1 for tag 1; frees the flame by state 3 when the parent stops being drawn),
+  `0x8011C19C` (the same, unconditionally), `0x8011DFEC` (0x201 at the parent's place), `0x80122A2C` (0x203 with the
+  height from parent +0x6A), `0x80123A48` (0x201 into parent +0x14). The other calls of `0x8003116C` with a flame
+  kind sit in `0x801222FC` (0x203), `0x801236CC` (0x202) and at `0x80123AB8` (0x202); `0x80120200` spawns 0x204.
+- **Rising particle** kind 0x200, `0x8012E014`: frame script `0x801387C0`, frames `0x80138160`, rises 0x1A a tick with
+  random x/z drift to y -0x1A0E, drawn by `0x800288AC` (guest code).
+
+## MAIN's fire burst (kind 6)
+
+Row 6 of `0x800A20B4`: update `0x800330AC`, draw `0x800286CC`. Script `0x800A1EB8` (`00 00 00 01 01 01 02 02 02 03 03
+03`, three ticks a frame, then the node frees itself), frames `0x800A1EA0`: six frames of 8-16 screen quads each,
+expanding, in two texpage words (0x4035 and 0x4055 in the records' second word). One-shot; its spawners are not read yet.
+
+## In-betweens
+
+The port's replay blends the node's anchor halves (+0x2C, +0x30: `DrawMotion` "effect nodes"); the flipbook frame and
+the re-rolled height cannot be blended, so a 60 fps in-between shows the coming tick's frame and height (psx-tomba
+issue 0046 saw the frame step).

@@ -57,3 +57,21 @@ either Tomba: no mod, texture pack, shader or recomp feature touches the water.
 Taken: nothing as code. The techniques: the cycle's CLUT rows cross-faded between ticks (psx-tomba's replay already
 does this for the declared rows), the game's own polygons tessellated with its texture and phase kept (OpenGOAL), and
 motion tied to the game's own clock and draw identity (RT64).
+
+## Fire (psx-tomba plan 0077, goal G007)
+
+Searched 2026-12-06 for fire enhancements to Tomba! 1/2 and for fire and particle work in other ports and remasters.
+Nothing exists for either Tomba: no mod, pack or recomp feature touches the flames.
+
+| project | URL | kind | licence | what it does to fire |
+|---|---|---|---|---|
+| mstan/Tomba2Recomp (and forks) | https://github.com/mstan/Tomba2Recomp | psxrecomp static recompilation | PolyForm-Noncommercial | nothing found for fire |
+| DuckStation texture replacement | https://github.com/stenzek/duckstation | emulator | not SPDX | a replacement per flipbook cell and palette, swapped whole each frame; no in-between, no particles |
+| NVIDIA RTX Remix 1.2 particle system | https://wccftech.com/nvidia-rtx-remix-1-2-advanced-path-traced-particle-system/ | remaster runtime (DX8/9) | proprietary | particles emitted from tagged game draws, simulated host-side: the model for embers placed by the game's own emitters |
+| GTA V "[quote removed]" | https://www.gta5-mods.com/misc/gtav-particle-rework | asset mod | none | new fire art; excluded here (no new art) |
+| RT64 | https://github.com/rt64/rt64 | N64 renderer | MIT | in-betweens by matching tagged draws; flipbooks are not cross-faded |
+| canvascycle "BlendShift" | https://github.com/jhuckaby/canvascycle | palette-cycle player | MIT | frames faded by the tick's fraction: the cross-fade technique, here applied to flipbook cells |
+
+Taken: nothing as code. The techniques: a flipbook cross-faded between its two ticks' cells (exact under the flames'
+additive blend), particles placed by the game's own emitters and clock (RTX Remix's approach, without new art), and
+the detail scaled by projected size as better water's cells are.
