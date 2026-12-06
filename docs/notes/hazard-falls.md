@@ -50,6 +50,24 @@ as `(5, 1)`. Every site writes the same `G+6` for both.
   `Tomba_hazardRespawnEntry(G, 0)` and the fade; at zero vitality the reload is the game over.
 - 3 `Tomba_hazardThrowBack` (`0x80066FA8`), 7 `Tomba_longFall` (`0x80067A40`).
 
+`Tomba_deathFloorFall` by `G+6`:
+
+- 0: sound 0x24 (`0x80074590`), `0x800BF80D = 1`, vitality `G+0x16E` and its shown value `G+0x170` zeroed
+  (`0x8006793C`, `0x80067944`), `0x80053D90(G)` (lets go of what `G+0x78` holds), the shake `0x800521F4(0, 0x81,
+  0x81, 0xF)`, `G+0x40 = 3`, `G+6 = 1`, and on into step 1 in the same call.
+- 1: `G+0x40` counts down; as it reaches 0, `Tomba_hazardRespawnEntry(G, 0)`, `0x800BF80D = 2`, `0x800BF80F = 2`
+  (the fade); once `0x800BF80F` is 0 again, `0x8005245C()`, `0x800BF80D = 3` (the reload request), `G+6 = 2`.
+  Steps 0 and 1 also run the animation `0x80076D68(G)` and the fall: `G+0x4A += 0x360` up to 0x3E00, `G+0x30 +=
+  G+0x4A << 8`.
+- 2: nothing; the field run takes the reload.
+
+`Tomba_waterFall` reaches the same `0x800BF80D` 1, 2, 3 sequence (steps 6, 8, 9) after `Tomba_waterFallDamage`
+(`0x8006625C`): unless `0x800BFE55`, `Tomba_damage(G, 1)`, sound 0x23 (0x24 at zero), the same shake, shown
+vitality = vitality, `0x80058304(G, 0xB)`. It skips the damage while `0x800BFAD7` is set. Neither fall decides the
+game over: the field run does, from vitality at the reload request. So the death floor differs from water's outcome
+only at its step 0 vitality stores; one point of damage there gives the same fall a respawn at the entry
+`Tomba_hazardRespawnEntry` picked (its second argument only matters in areas 0 and 6, which have no death floor).
+
 `Tomba_hazardRespawnEntry` (`0x800662D8`) sets the entry `0x800BF871` the reload spawns at: area 6 and area 0
 by their own handlers, area 8 by the swimming state, otherwise `g_HazardRespawnEntry[area]` (`0x800A47E8`) when
 it is not 0xFF (0xFF keeps the entry Tomba arrived by).
