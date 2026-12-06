@@ -36,3 +36,24 @@ cross-check (evidence only, no code):
 
 Searched 2026-11-13: GitHub repositories ("tomba", "tomba2", "tomba decomp", "tombi", "evil swine", "Tomba2Engine",
 serials), decomp.dev, and the web for Tomba 2 decomps, widescreen and 60 fps patches.
+
+## Water (psx-tomba plan 0075, goal G006)
+
+Searched 2026-12-06 for water enhancements to Tomba! 1/2 and for the techniques other ports use. Nothing exists for
+either Tomba: no mod, texture pack, shader or recomp feature touches the water.
+
+| project | URL | kind | licence | what it does to water |
+|---|---|---|---|---|
+| mstan/Tomba2Recomp (and forks) | https://github.com/mstan/Tomba2Recomp | psxrecomp static recompilation | PolyForm-Noncommercial | nothing; fixes a water/cloud UV seam at the old 4:3 edge in its compositor |
+| mstan/TombaRecomp (Tomba! 1) | https://github.com/mstan/TombaRecomp | psxrecomp | PolyForm-Noncommercial | nothing; loads DuckStation-format texture packs keyed by palette, which cannot follow a palette cycle |
+| Tomba! / Tomba! 2 Special Edition (Limited Run, 2025) | https://store.playstation.com/concept/10015010 | commercial re-release, closed | — | "[quote removed]", no water change described; evidence of nothing |
+| DuckStation PGXP / texture replacement | https://github.com/stenzek/duckstation | emulator | not SPDX | perspective-correct, sub-pixel vertices; replacements per palette state, never blended |
+| Beetle PSX HW | https://github.com/libretro/beetle-psx-libretro | emulator | GPL-2.0 | PGXP as above |
+| RT64 | https://github.com/rt64/rt64 | N64 renderer for emulators and ports | MIT | in-betweens by matching tagged draws, texture scroll interpolated; the model for water that moves exactly where the original moves |
+| Zelda64Recomp | https://github.com/Zelda64Recomp/Zelda64Recomp | static recomp over RT64 | GPL-3.0 | scrolling water at any frame rate with the original texture |
+| OpenGOAL (Jak 1-3) | https://github.com/open-goal/jak-project | decomp port | ISC | `game/graphics/opengl_renderer/ocean/` redraws the PS2 ocean natively from the game's own wave data and timing, near/mid/far mesh tiers and envmap kept |
+| canvascycle "BlendShift" | https://github.com/jhuckaby/canvascycle | palette-cycle player | MIT | each palette entry faded into the next by the tick's fraction: palette-cycle interpolation |
+
+Taken: nothing as code. The techniques: the cycle's CLUT rows cross-faded between ticks (psx-tomba's replay already
+does this for the declared rows), the game's own polygons tessellated with its texture and phase kept (OpenGOAL), and
+motion tied to the game's own clock and draw identity (RT64).
