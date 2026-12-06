@@ -630,3 +630,7 @@ Tomba_junctionTurn = 0x800559F4; // type:func
 CutsceneCamera_fieldSetup = 0x8006EA7C; // type:func
 BillboardKind_apply = 0x8004A828; // type:func
 RecordList_draw = 0x8004CC88; // type:func
+Effect_setKind = 0x80028E10; // type:func
+FireBurst_tick = 0x800330AC; // type:func
+FxSpriteAnchored_animatedQuads = 0x800286CC; // type:func
+PackedMesh_screenQuads = 0x8002847C; // type:func

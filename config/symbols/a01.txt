@@ -13,3 +13,5 @@ PulleyRope_motion = 0x80129C70; // type:func
 PulleyRope_tick = 0x8012A454; // type:func
 LavaFloor_draw = 0x801311FC; // type:func
 A01_sceneryWalker = 0x80132358; // type:func
+FlameRiser_tick = 0x8012E014; // type:func
+Flame_tick = 0x8012E1B4; // type:func
