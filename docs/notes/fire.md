@@ -45,8 +45,14 @@ tag `row | 0x80` at +3 (MAIN rows keep the bare row).
   `0x8011C19C` (the same, unconditionally), `0x8011DFEC` (0x201 at the parent's place), `0x80122A2C` (0x203 with the
   height from parent +0x6A), `0x80123A48` (0x201 into parent +0x14). The other calls of `0x8003116C` with a flame
   kind sit in `0x801222FC` (0x203), `0x801236CC` (0x202) and at `0x80123AB8` (0x202); `0x80120200` spawns 0x204.
-- **Rising particle** kind 0x200, `0x8012E014`: frame script `0x801387C0`, frames `0x80138160`, rises 0x1A a tick with
-  random x/z drift to y -0x1A0E, drawn by `0x800288AC` (guest code).
+- **Not fire: the bubble**, kind 0x200, `0x8012E014`, spawned every 1-8 ticks by the area controller `0x80111410`
+  (while `0x800BF873` and `0x800BF816` are clear) at x 0x4E0A + 0..0x3FF, y -6000, z 8000 + 0..0x7FF, rising 0x1A a tick
+  with x/z drift of -16..+15 to y -0x1A0E, then popping. Drawn by `0x800288AC` (camera-facing: the update copies the
+  negated camera angles), one 20x20 record at `0x80138160`: a 16x16 texel cell at u 0x78, v 0x58 of page 0x35 (320, 256),
+  B+F, CLUT (352, 497), a grey sphere with a highlight. Script `0x801387C0` holds record 0 (scale 9) while it rises, then
+  scales 7, 7, 9, 9, 11, 11 with CLUT rows +0, +0, +3, +3, +4 (rows 500 and 501 keep only the sphere's rim and an
+  outline), so it swells and fades out over six ticks. Checked 2026-12-08 at the pipe area (`warp 1/13`, Tomba at
+  x 21400), where its place lies under the area's pink surface.
 
 ## MAIN's fire burst (kind 6)
 
