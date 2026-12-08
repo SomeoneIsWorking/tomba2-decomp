@@ -95,8 +95,16 @@ The other areas' room owners spawn their lists the same way (16-byte records, ki
   `FUN_8005308C` lets an event start (Tomba's state G+4 is 1), it runs the scripts 0x801372AC and 0x8013735C, whose op
   0x3E (`0x8012364C`) spawns him. A01 entry 4 ("Trolley Entrance") is room 2's entry; Tomba arrives there held until
   the trolley's arrival scene, which needs scene flag 71 = 3 as the ride leaves it (scene-transitions.md, Room
-  swaps). With flag 70 = 20 at the arrival the scene that follows is the hammer scene, with no `FUN_8011A27C` node in
-  the lists while it plays.
+  swaps). With flag 70 = 20 at the arrival the scene that follows is the hammer scene: script 0x801372AC is that
+  scene, and its op 0x3E spawns `FUN_8011A27C` near its end, after the "Mole will be so happy" line (op 0x3E then
+  clears 0x800BF9EB and waits for it to reach 2).
+- His A01 model. `FUN_8011A27C` state 0 builds his 15 records from slot 0xF (`0x800ECF94`, template 0x801356AC).
+  Slot 0xF holds his model only after A01's room-entry hook: `FUN_8006C77C` calls the per-area table 0x800A4AF8
+  (A01: `FUN_8010AD08`) when machine 3 starts at sub-state 0, and for room key 2 it spawns the load task
+  `FUN_8010BAA4`, which reads word 0x16 (entry 11, Charles) into slot 0xF; keys 0 and 5 read words 0x1A and 0x18. An
+  in-room arrival (`FUN_80109F7C`, key 2) enters machine 3 at sub-state 1, so the hook does not run and slot 0xF keeps
+  the area's own model (`0041FB01...`). Measured: after a swap into key 2 slot 0xF starts `00001200` (18 blocks);
+  after the trolley arrival it does not, and his records then point at garbage.
 - A02's swap actors (below) are in room 7's list 0x80128B78 (table 0x80128C48).
 
 ## His A02 scene
