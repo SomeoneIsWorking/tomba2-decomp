@@ -51,9 +51,12 @@ clears +0x79 and attaches through `Animation::attach` (0x80077C40), or 0x80077CF
 animations are resident in every area measured, and only his model and record template are not.
 
 Sequences of 0x80017FE8 that Charles plays: 0x58 (a 10-entry loop; his init and landing, the captive pose), 0x14
-(one-shot; his freed jump's launch) and, from his A02 script, 0x02, 0xB9, 0xBC and 0xC3. The script-side point mover
-`FUN_8007101C` selects 0 near its target and 1 from afar (1 leads into 0's loop) while it walks a body there, and
-`FUN_800707E0` selects 2 on arrival: 0 is the walk and 2 the stand, which psx-tomba's Charles was shown to play. Script op 29 (0x800416F0)
+(one-shot; his freed jump's launch) and, from his A02 script, 0x02, 0xB9, 0xBC and 0xC3. His A01 script (0x80135C48,
+handler `FUN_8011A27C`, template 0x801356AC) walks him with op 36 (0x80043108): op 29 `ffff` (the resident table),
+op 30 sequence 8, op 36 with extended word 0x1000 (speed byte 0x10, 16 units a frame; the op's default is 10), then
+op 30 sequence 2 with blend 4. So 8 is his walk and 2 his stand. Op 36 takes dist / speed frames, stepping +0x44 by
+0x1000 / frames. `FUN_8007101C` is an easing point mover (a thirty-second of the distance, at least 6) whose caller
+`FUN_8007156C` selects 0 as an animation ends; it is not a walk speed. Script op 29 (0x800416F0)
 switches the table: his script selects A02's 0x80139240 before 0x29 and returns to the resident one with -1.
 
 ## His A02 actor
@@ -66,6 +69,14 @@ render flag +1, `Cull::enqueueQueueA` (0x80077E7C), the sub-kind's step (`FUN_80
 `FUN_8011CA78` the talk path), `NodeXform::buildWithOffset` (0x800518FC), +0x29 and +0x2B cleared. State 3
 despawns. `FUN_8011C2A0` ends with `ScriptInterp::step` and `animTick` (0x8004190C); its jump launches at
 vy -0x2800 with gravity +0x380 a frame, velocities 8.8 added to the 16.16 position.
+
+Other areas' scene nodes for him: A05 template 0x8013B634 (handler `FUN_80113348`) and A06 0x80141F80 (`FUN_80127C28`);
+A00, A04 and A08 have none.
+
+His A02 node is spawned by `FUN_8011C94C` (`Spawn_dispatch(3, 9, 0)`, kind +2 = 1, +3 the sub-kind, handler
+`FUN_8011C52C`, +0x28 |= 0x80), whose one caller `FUN_80119E68` (A02) is the scene's character swap: it hands
+`0x800BF844` (the actor the scene drives) to the new node at the old one's position. `FUN_80118C54` and
+`FUN_801191B0` call it.
 
 ## Tomba is not an actor Charles can share
 
@@ -85,11 +96,12 @@ vy -0x2800 with gravity +0x380 a frame, velocities 8.8 added to the 16.16 positi
 ## Hits and falls
 
 `Tomba_damage` (0x80022C0C) is Tomba's only vitality write; enemies' contact walks test against G. Movers and
-colliders meet in the pair pass (`object-collision-pairs.md`). A fall is the floor attribute under the actor
+colliders meet in the pair pass (`object-collision-pairs.md`); his byte 0 of 9 has bit 3 set, so the pass never moves
+him. A fall is the floor attribute under the actor
 (`hazard-falls.md`); ground follows the collision sectors (`collision-sectors.md`), which any grounded actor uses
 through `Collision_snapObjectToTerrain` (0x8004766C).
 
 ## Open
 
-- The event flag that spawns his A02 node.
+- The scene state that reaches `FUN_80118C54`/`FUN_801191B0` and spawns his A02 node.
 - Which resident sequences are his run and hurt.
