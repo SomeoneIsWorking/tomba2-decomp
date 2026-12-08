@@ -75,3 +75,18 @@ Nothing exists for either Tomba: no mod, pack or recomp feature touches the flam
 Taken: nothing as code. The techniques: a flipbook cross-faded between its two ticks' cells (exact under the flames'
 additive blend), particles placed by the game's own emitters and clock (RTX Remix's approach, without new art), and
 the detail scaled by projected size as better water's cells are.
+
+## Charles co-op (psx-tomba plan 0064)
+
+Searched 2026-12-06 (web, GitHub code search over the projects above) for a Tomba! 2 two-player mode, a playable Charles
+or a co-op hack: none exists. Co-op mods exist for other games (Super Mario 64's online co-op, Super Mario Galaxy 2's
+split screen, Burning Rangers) but none touches Tomba.
+
+| source | what it gives | used |
+|---|---|---|
+| SiergiejW/Tomba2Edit `docs/reference/TOMBAMAP_us.txt`, `labels/us-retail.json` (no licence) | a map of `TOMBA2.DAT` naming Charles's model at 0x14F314 (A02 pack), 0x548B88, 0x60C2CC and 0x863800, and the intro's at 0x28A68 | evidence only; the offsets were checked against the disc and `TOMBA2.IDX` (`notes/charles.md`) |
+| SiergiejW/Tomba2Edit `game/npc_catalogue.py` | that Charles's body plays the towns' shared animation set | evidence only; the shared set's address was matched in A02's RAM |
+| the event lists of the game's FAQs (video-games-museum.com, Tomba! 2 guide) | Charles's retail places: the coal-mining town's house, the Kujara summit, the Donglin deep forest | where to look; not yet confirmed in RAM |
+
+Usable: nothing as code or design. The co-op model is the plan's own (a sidekick who cannot fail, after Tails in
+Sonic 2).

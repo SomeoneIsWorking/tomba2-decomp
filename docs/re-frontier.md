@@ -91,6 +91,9 @@ port owner or the issue holds the proof.
   `tomba::FrameDriver::stepFrame` writes it at the frame boundary. The warp has no second path: the old synchronous cold
   load is gone, because the game's own transition reaches every case it covered. Not decoded: FREE POSITION, SYSTEM
   TOOLS and WORLD INFO.
+- Charles (`docs/notes/charles.md`): scripts are his only driver; his model is optional DAT entry 11 in every area
+  (`g_ModelEntries`), his texture shares Tomba's resident page 0x17, his animations are the towns' shared set. The
+  second pad buffer `g_PadBuf2` is registered and never read. Open: his retail node and the event that spawns it.
 - The field subscreen (GAME page 6, `docs/notes/field-subscreen.md`): `GameStage_pageStep` opens it as its own field
   arm does, `Subscreen_step` runs the 0x30-byte `g_Subscreen` at `0x80100660`, and the Items tab's step, list and hint
   box are decompiled (`ItemsTab_step`, `ItemsTab_itemAt`, `FUN_80033FF4`). The port reaches it with `subscreen <item>`
