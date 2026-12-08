@@ -54,11 +54,24 @@ tag `row | 0x80` at +3 (MAIN rows keep the bare row).
   outline), so it swells and fades out over six ticks. Checked 2026-12-08 at the pipe area (`warp 1/13`, Tomba at
   x 21400), where its place lies under the area's pink surface.
 
+## A06's blue fire
+
+The only other overlay row whose draw is `0x800286CC` (every overlay's data scanned for `{update, 0x800286CC}` pairs
+and for records on A01's sheet: none outside A01): A06's update `0x8013FBD0`. It hangs on its parent (+0x10): state 0
+takes script `0x8014C818` (`00 00 01 01 ... 06 06 07 87`, each frame held two ticks, then restarted), frame table
+`0x8014C7F8` (eight one-record frames), scale pair 0x300 by 0x500; each tick its parent is drawn it copies the
+drawn flag, steps the cursor and sets width 0x300 + (rcos(+0x54) >> 5) and height 0x500 + (rsin(+0x54) >> 5) (`Trig_rcos`, `Trig_rsin`),
++0x54 advancing 0xCC; it goes to state 2 when the parent's state passes 1. The records:
+64x64 cells of a 4x2 sheet on page 0x2E (896, 0), B+F, CLUT 0x3FBF (1008, 254), shaded 0x333333: blue flames. Seen
+2026-12-08 at `warp 6/3` and `6/4` (one node each), drawn on a large blue face at the left of the screen.
+
 ## MAIN's fire burst (kind 6)
 
 Row 6 of `0x800A20B4`: update `0x800330AC`, draw `0x800286CC`. Script `0x800A1EB8` (`00 00 00 01 01 01 02 02 02 03 03
 03`, three ticks a frame, then the node frees itself), frames `0x800A1EA0`: six frames of 8-16 screen quads each,
-expanding, in two texpage words (0x4035 and 0x4055 in the records' second word). One-shot; its spawners are not read yet.
+expanding, in two texpage words (0x4035 and 0x4055 in the records' second word). One-shot. Its cells (page 0x35 at (320, 256)) are orange rays and pink
+petals drawn additive, with green petals drawn subtractive (page 0x55) over them: a starburst, not a flame. No image
+loads a0 = 6 before a call of `0x8003116C` or `0x80028E10`, so its kind is computed by its spawner, not yet found.
 
 ## In-betweens
 
