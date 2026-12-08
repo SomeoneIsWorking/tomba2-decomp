@@ -25,3 +25,10 @@ seen there after the pig was disturbed is the game's design.
 ## Variant 0
 
 FUN_80116F64 follows quest byte `0x800BF9E0` (values 2, 7, 10, 0x11, 0x14, 0x15) as a scripted prop.
+
+## Carried across Tomba's init
+
+At quest byte 6 Tomba's init (MAIN FUN_800682C4, at 0x80068388) calls A00's FUN_8011740C(G, 2), which spawns the
+basket again as a type-0x81 child (+0x5E = 2, handler FUN_80117228) so it stays with him across A00's own loads.
+The call is to a fixed overlay address: no other area overlay has this function at 0x8011740C, so Tomba's init in
+any other area at byte 6 jumps into that overlay's unrelated code.
