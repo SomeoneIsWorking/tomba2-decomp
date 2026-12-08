@@ -105,3 +105,15 @@ that put their own options inside the retail menus:
 
 Usable: nothing as code (different engines); the design follows Perfect Dark's: a retail-styled entry in the
 game's own Options leading to the port's rows.
+
+## Boss fights (psx-tomba plan 0076, goal G009)
+
+Searched 2026-12-06: Tomba! 2 mods, cheats and romhacks (GameFAQs, romhacking.net, GameShark/PAR code lists,
+GitHub), and boss-HP or stun-then-capture mods for other capture-style bosses.
+
+| project | URL | kind | licence | what it does to the Evil Pig fights |
+|---|---|---|---|---|
+| mstan/Tomba2Recomp (and forks) | https://github.com/mstan/Tomba2Recomp | psxrecomp static recompilation | PolyForm-Noncommercial | nothing found for the fights |
+
+Taken: nothing. No mod gives the Evil Pigs hit points or a guaranteed throw. The design follows the battle's own
+states (`docs/notes/evil-pig-battles.md`).
