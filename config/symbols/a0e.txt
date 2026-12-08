@@ -5,3 +5,12 @@ GradientBackdrop_emit = 0x80114178; // type:func
 UnlitModelEmitter_gt3 = 0x80114458; // type:func
 UnlitModelEmitter_gt4 = 0x801146FC; // type:func
 TombaTick_floor = 0x8010967C; // type:func
+// Evil Pig battle (the shared arena source); docs/notes/evil-pig-battles.md.
+EvilPig_tombaContact = 0x80109440; // type:func
+EvilPig_bagContact = 0x80109308; // type:func
+EvilPig_caught = 0x8010DD90; // type:func
+EvilPig_nextAttack = 0x8010C598; // type:func
+EvilPig_tick = 0x8010F9B4; // type:func
+PigBag_catch = 0x80116350; // type:func
+PigBag_tick = 0x80116D48; // type:func
+Arena_weaponPass = 0x80109F44; // type:func

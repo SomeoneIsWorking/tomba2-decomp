@@ -46,7 +46,7 @@ either Tomba: no mod, texture pack, shader or recomp feature touches the water.
 |---|---|---|---|---|
 | mstan/Tomba2Recomp (and forks) | https://github.com/mstan/Tomba2Recomp | psxrecomp static recompilation | PolyForm-Noncommercial | nothing; fixes a water/cloud UV seam at the old 4:3 edge in its compositor |
 | mstan/TombaRecomp (Tomba! 1) | https://github.com/mstan/TombaRecomp | psxrecomp | PolyForm-Noncommercial | nothing; loads DuckStation-format texture packs keyed by palette, which cannot follow a palette cycle |
-| Tomba! / Tomba! 2 Special Edition (Limited Run, 2025) | https://store.playstation.com/concept/10015010 | commercial re-release, closed | — | "[quote removed]", no water change described; evidence of nothing |
+| Tomba! / Tomba! 2 Special Edition (Limited Run, 2025) | https://store.playstation.com/concept/10015010 | commercial re-release, closed | — | "updated 3D visuals", no water change described; evidence of nothing |
 | DuckStation PGXP / texture replacement | https://github.com/stenzek/duckstation | emulator | not SPDX | perspective-correct, sub-pixel vertices; replacements per palette state, never blended |
 | Beetle PSX HW | https://github.com/libretro/beetle-psx-libretro | emulator | GPL-2.0 | PGXP as above |
 | RT64 | https://github.com/rt64/rt64 | N64 renderer for emulators and ports | MIT | in-betweens by matching tagged draws, texture scroll interpolated; the model for water that moves exactly where the original moves |
@@ -68,7 +68,7 @@ Nothing exists for either Tomba: no mod, pack or recomp feature touches the flam
 | mstan/Tomba2Recomp (and forks) | https://github.com/mstan/Tomba2Recomp | psxrecomp static recompilation | PolyForm-Noncommercial | nothing found for fire |
 | DuckStation texture replacement | https://github.com/stenzek/duckstation | emulator | not SPDX | a replacement per flipbook cell and palette, swapped whole each frame; no in-between, no particles |
 | NVIDIA RTX Remix 1.2 particle system | https://wccftech.com/nvidia-rtx-remix-1-2-advanced-path-traced-particle-system/ | remaster runtime (DX8/9) | proprietary | particles emitted from tagged game draws, simulated host-side: the model for embers placed by the game's own emitters |
-| GTA V "[quote removed]" | https://www.gta5-mods.com/misc/gtav-particle-rework | asset mod | none | new fire art; excluded here (no new art) |
+| GTA V "Revamped Particle Effects" | https://www.gta5-mods.com/misc/gtav-particle-rework | asset mod | none | new fire art; excluded here (no new art) |
 | RT64 | https://github.com/rt64/rt64 | N64 renderer | MIT | in-betweens by matching tagged draws; flipbooks are not cross-faded |
 | canvascycle "BlendShift" | https://github.com/jhuckaby/canvascycle | palette-cycle player | MIT | frames faded by the tick's fraction: the cross-fade technique, here applied to flipbook cells |
 
@@ -105,3 +105,15 @@ that put their own options inside the retail menus:
 
 Usable: nothing as code (different engines); the design follows Perfect Dark's: a retail-styled entry in the
 game's own Options leading to the port's rows.
+
+## Boss fights (psx-tomba plan 0076, goal G009)
+
+Searched 2026-12-06: Tomba! 2 mods, cheats and romhacks (GameFAQs, romhacking.net, GameShark/PAR code lists,
+GitHub), and boss-HP or stun-then-capture mods for other capture-style bosses.
+
+| project | URL | kind | licence | what it does to the Evil Pig fights |
+|---|---|---|---|---|
+| mstan/Tomba2Recomp (and forks) | https://github.com/mstan/Tomba2Recomp | psxrecomp static recompilation | PolyForm-Noncommercial | nothing found for the fights |
+
+Taken: nothing. No mod gives the Evil Pigs hit points or a guaranteed throw. The design follows the battle's own
+states (`docs/notes/evil-pig-battles.md`).

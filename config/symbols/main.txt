@@ -656,3 +656,11 @@ Actor_animSet = 0x80041718; // type:func
 Actor_animSelect = 0x80041768; // type:func
 Pad_sample = 0x800524B4; // type:func
 Tomba_modelChange = 0x800624B4; // type:func
+// Evil Pig battles: what reaches an actor; docs/notes/evil-pig-battles.md.
+Weapon_hitActor = 0x8001DC9C; // type:func
+Weapon_hitShielded = 0x8001E860; // type:func
+Tomba_biteStart = 0x8001FDB4; // type:func
+Box_touch = 0x80022F04; // type:func
+Box_overlap = 0x800240FC; // type:func
+Tomba_releaseTarget = 0x80053D90; // type:func
+g_WeaponList = 0x800F2738;

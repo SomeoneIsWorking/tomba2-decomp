@@ -4,3 +4,10 @@ UnlitModelEmitter_gt4 = 0x80114E70; // type:func
 UnlitModelEmitter_gt3_801157CC = 0x801157CC; // type:func
 UnlitModelEmitter_gt4_80115A70 = 0x80115A70; // type:func
 TileGridLayer_emitUnbiased = 0x80116778; // type:func
+// Evil Pig battle (the shared arena source); docs/notes/evil-pig-battles.md.
+EvilPig_tombaContact = 0x80109458; // type:func
+EvilPig_bagContact = 0x80109320; // type:func
+EvilPig_caught = 0x8010FE34; // type:func
+EvilPig_nextAttack = 0x8010E63C; // type:func
+PigBag_catch = 0x801192C8; // type:func
+Arena_weaponPass = 0x8010A47C; // type:func
