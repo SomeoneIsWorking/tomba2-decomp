@@ -84,10 +84,24 @@ handler; kind selects a gate on event state. Room 7's list (0x8013BEB4) holds hi
 (15095, -11254, 15055) in A05's placement table; a script enters it by writing the key to `0x800BF817` and 5 to
 `0x800BF818`, and leaves by 6 while the phase is 2 (`FUN_80073328`).
 
+## Every scene of his is in a room
+
+The other areas' room owners spawn their lists the same way (16-byte records, kind gates on event bytes):
+
+- A06 (`FUN_80115624`, table 0x80142810): room 8's list 0x80142770 holds his record (kind 8, handler `FUN_80127C28`),
+  taken while 0x800BF91D is 0xFF and 0x800BF91E is not: the event after A05's.
+- A01 (`FUN_80110D88`, table 0x80134FA4): room 2's list 0x80134EC4 holds two scene actors `FUN_801233A8` (kind 10).
+  Sub-kind 1 is taken while scene flag 70 (0x800BF9FA) is 20; once Tomba's z (0x1F800164) passes 0x3D53 and
+  `FUN_8005308C` lets an event start (Tomba's state G+4 is 1), it runs the scripts 0x801372AC and 0x8013735C, whose op
+  0x3E (`0x8012364C`) spawns him. A01 entry 4 ("Trolley Entrance") is room 2's entry: arriving there through a warp
+  spawns both actors, but Tomba stays held (G+4 = 4, swap phase `0x800BF818` = 2) where the trolley ride (A03) would
+  hand him over, so the scene never starts.
+- A02's swap actors (below) are in room 7's list 0x80128B78 (table 0x80128C48).
+
 ## His A02 scene
 
-The A02 actor `0x80119880` (placement records 0x80128BA0 and 0x80128BB0, sub-kinds 2 and 3) takes Tomba's talk in
-its substate 3 and calls `FUN_80118C54`, which, while bit 7 of scene flag 74 (`0x800BF9FE`) is clear, swaps the
+The A02 actor `0x80119880` (room 7 records 0x80128BA8 and 0x80128BB8, sub-kinds 2 and 3) starts on Tomba's talk
+(`FUN_8011A10C`) or on scene flag 74 being 1; it walks (`FUN_80118B50`) and in its substate 3 calls `FUN_80118C54`, which, while bit 7 of scene flag 74 (`0x800BF9FE`) is clear, swaps the
 scene's actor for a Charles node through `FUN_80119E68`(…, 0) and `FUN_8011C94C`. A01 spawns him only from script op
 0x3E calling `0x8012364C` (script near 0x80137330).
 
@@ -119,6 +133,16 @@ him. A fall is the floor attribute under the actor
 (`hazard-falls.md`); ground follows the collision sectors (`collision-sectors.md`), which any grounded actor uses
 through `Collision_snapObjectToTerrain` (0x8004766C).
 
+## Walls without sectors
+
+Areas 2, 3, 7 and 20 run Tomba with their overlay's own tick (`0x8010F63C`, `0x80109024`, `0x80112220`,
+`0x8010F654`, chosen by the area in MAIN's frame tick). Its walk modes push his position out of the overlay's wall
+faces after each step: A02 `FUN_801258A4`, A07 `FUN_8012EE08` and A0K `FUN_8011778C` (position, probe), the probe
+(0, G+0x62, 0) at 0x1F8000C0; a 64-column grid of 512-unit cells lists 0x30-byte faces, those with bit 0x8000 of +4
+walls, and the table set follows the room (0x800BF816/817). A03's tick drives the trolley Tomba rides and has none.
+
 ## Open
 
 - Which resident sequences are his run and hurt.
+- How an enemy's contact sends Tomba into his hit knockback (G+4 = 2, G+5 = 1, `FUN_80066878`): no shared caller was
+  found that an enemy would run against another actor.
