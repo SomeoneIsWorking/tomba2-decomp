@@ -93,9 +93,10 @@ The other areas' room owners spawn their lists the same way (16-byte records, ki
 - A01 (`FUN_80110D88`, table 0x80134FA4): room 2's list 0x80134EC4 holds two scene actors `FUN_801233A8` (kind 10).
   Sub-kind 1 is taken while scene flag 70 (0x800BF9FA) is 20; once Tomba's z (0x1F800164) passes 0x3D53 and
   `FUN_8005308C` lets an event start (Tomba's state G+4 is 1), it runs the scripts 0x801372AC and 0x8013735C, whose op
-  0x3E (`0x8012364C`) spawns him. A01 entry 4 ("Trolley Entrance") is room 2's entry: arriving there through a warp
-  spawns both actors, but Tomba stays held (G+4 = 4, swap phase `0x800BF818` = 2) where the trolley ride (A03) would
-  hand him over, so the scene never starts.
+  0x3E (`0x8012364C`) spawns him. A01 entry 4 ("Trolley Entrance") is room 2's entry; Tomba arrives there held until
+  the trolley's arrival scene, which needs scene flag 71 = 3 as the ride leaves it (scene-transitions.md, Room
+  swaps). With flag 70 = 20 at the arrival the scene that follows is the hammer scene, with no `FUN_8011A27C` node in
+  the lists while it plays.
 - A02's swap actors (below) are in room 7's list 0x80128B78 (table 0x80128C48).
 
 ## His A02 scene

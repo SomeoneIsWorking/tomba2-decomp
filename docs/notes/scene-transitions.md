@@ -102,3 +102,33 @@ on; step 2 waits until both port results (+0x4A, +0x4B) are neither 0xFC (unchec
 (the slot browser `0x8018DD38`). Every step, pad bit 0x2000 sets the page answer sm[0x50] to 2 (3 when +0x3C bit 0
 is set) and bit 0x1000 sets 3. So the page shows for 1 + 11 frames before it reads a result: with the instant card
 of an emulator the 13 frames are that count.
+
+## Room swaps
+
+A room is a part of the area entered through a door: `0x800BF816` is set while Tomba is in one, `0x800BF817` is its
+key and `0x800BF818` the swap phase. Two MAIN machines run it.
+
+- The door waiter `FUN_80073328` (door handler `0x800739AC`, A01's `FUN_8012583C` reuses it), by its +6:
+  - 0: Tomba's contact (door +0x29, G+0x29, not 0x800E7FFB), or phase 5 with key == its +3, begins: `FUN_800732C0`
+    (`FUN_80073260` holds Tomba, phase 1, key = its +3).
+  - 1: the door swings (`FUN_80072E60`) until 0x800BF816 is set.
+  - 2: waits for phase 2 and the fade (0x800BF80F) to end.
+  - 3: Tomba is in the room. His contact again, or phase 6, takes him out: `FUN_80073300` (phase 3).
+  - 4: phase 4 and the fade ended: phase 0.
+- The room owner `FUN_80026AD0` (+5), called by each area's owner (A05 `FUN_80112020`, which spawns the room's list
+  `key + 1` through `FUN_80111B48` when it returns 1):
+  - 0: phase 1: +3 = key + 1, fade out (`FUN_800269BC`).
+  - 1: fade done: the field's machine to 3 (`sm[0x4c]`, the hold run), phase 2, then 6.
+  - 6: returns 1 once (the list spawns), then 2: fade back in.
+  - 3: phase 3: fade out; 4: the room's nodes retire (`FUN_80026A1C`), machine back to 2 (`sm[0x4e]` 4), phase 4.
+
+MAIN writes phases 1 to 4 and 0 only: 5 (enter) and 6 (leave) come from scripts. Phase 2 with the door at case 3 is
+the settled in-room state, not a swap waiting to finish.
+
+**Arriving inside a room.** An entry can be in a room: A01 entry 4 ("Trolley Entrance") arrives with 0x800BF816 set,
+key 2, phase 2. A01's Tomba init `FUN_80109F7C` then holds him for the arrival scene (`FUN_80042354(1, 1)` sets
+0x1F800137 to 1; machine 3), and his idle `FUN_80058918` case 0 turns that hold into G+4 = 4. The trolley ride hands
+him over: A03's tick `FUN_80109024`, at the ride's end, writes the transition request 3 to area 1 entry 4
+(0x800BF839 = 3, 0x800BF83A = 0x104) and scene flag 71 (0x800BF9FB) = 3. A01's trolley `FUN_80114D50` plays the
+arrival on flag 71 being 3 or 4 (`FUN_80114A28`), and its scene ends the hold. Flag 71 below 3 (no ride) leaves
+Tomba held for good.
