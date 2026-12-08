@@ -28,8 +28,9 @@ starts at once (A0A `0x8010F3A4`, `0x80117B38`).
 
 ## Actors
 
-- The pig: kind `+2` = 0x65, pointer at `0x1F80024C`. `+0x6E` is the throws still needed, 3 at init (the Last Evil
-  Pig's copy tests 3 and 2 where the others test 2 and 1, so it starts higher; the fan FAQ says five).
+- The pig: kind `+2` = 0x65, pointer at `0x1F80024C`. `+0x6E` is the throws still needed, 3 at init (A0A `0x8010F430`,
+  stored at `0x8010F454`); the Last Evil Pig's state 0 sets 5 (A0F `0x801125F0`, stored at `0x80112614`), and its
+  copy tests 3 and 2 where the others test 2 and 1.
 - The bag: kind 0x64, pointer at `0x1F800248`. It orbits the arena centre (0x12C0, 0x1162) at radius 0x4B0 and
   publishes its position at `0x1F800240`/`242`/`244`; its model part `+0xC0[0]` turns its opening (part angle `+8`).
 - `0x1F800246`, the battle phase: 0 fighting, 1 the pig held, 2 the pig thrown, 3 the pig in the bag.
