@@ -70,8 +70,26 @@ render flag +1, `Cull::enqueueQueueA` (0x80077E7C), the sub-kind's step (`FUN_80
 despawns. `FUN_8011C2A0` ends with `ScriptInterp::step` and `animTick` (0x8004190C); its jump launches at
 vy -0x2800 with gravity +0x380 a frame, velocities 8.8 added to the 16.16 position.
 
-Other areas' scene nodes for him: A05 template 0x8013B634 (handler `FUN_80113348`) and A06 0x80141F80 (`FUN_80127C28`);
-A00, A04 and A08 have none.
+Other areas' scene nodes for him: A05 template 0x8013B634 (handler `FUN_80113D24`, whose state 0 calls the init
+`FUN_80113348`) and A06 0x80141F80 (`FUN_80127C28`); A00, A04 and A08 have none.
+
+## His A05 room
+
+A05's room lists are spawned by its room owner `FUN_80112020` (MAIN's handler table 0x8009D314, entry 8) through
+`FUN_80111B48`: list 0 on arrival, then on a room swap (`FUN_80026AD0`, the controller's +3 = `0x800BF817` + 1) the
+list `0x8013BEF4[+3]`. A list is 16-byte records: type, class, flag, sub (+3), x, y, z, kind (+0xA), condition (+0xB),
+handler; kind selects a gate on event state. Room 7's list (0x8013BEB4) holds his record: kind 0x13, handler
+`FUN_80113D24`, taken while `0x800BF91C` is 0xFF and `0x800BF91D` is not (event progress bytes; script flag indices
+-152 and -151). The room is entered through the door node whose key (+3) is 7, the 0x800739AC record at
+(15095, -11254, 15055) in A05's placement table; a script enters it by writing the key to `0x800BF817` and 5 to
+`0x800BF818`, and leaves by 6 while the phase is 2 (`FUN_80073328`).
+
+## His A02 scene
+
+The A02 actor `0x80119880` (placement records 0x80128BA0 and 0x80128BB0, sub-kinds 2 and 3) takes Tomba's talk in
+its substate 3 and calls `FUN_80118C54`, which, while bit 7 of scene flag 74 (`0x800BF9FE`) is clear, swaps the
+scene's actor for a Charles node through `FUN_80119E68`(…, 0) and `FUN_8011C94C`. A01 spawns him only from script op
+0x3E calling `0x8012364C` (script near 0x80137330).
 
 His A02 node is spawned by `FUN_8011C94C` (`Spawn_dispatch(3, 9, 0)`, kind +2 = 1, +3 the sub-kind, handler
 `FUN_8011C52C`, +0x28 |= 0x80), whose one caller `FUN_80119E68` (A02) is the scene's character swap: it hands
@@ -103,5 +121,4 @@ through `Collision_snapObjectToTerrain` (0x8004766C).
 
 ## Open
 
-- The scene state that reaches `FUN_80118C54`/`FUN_801191B0` and spawns his A02 node.
 - Which resident sequences are his run and hurt.
