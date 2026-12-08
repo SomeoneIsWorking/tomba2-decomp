@@ -67,8 +67,8 @@ port owner or the issue holds the proof.
   into whichever MODE image owns the area, so a slot seeded for another area's code dispatches into the wrong image.
 - Tomba! 2 has no retail debug menu or warp in the 28 disc images or the MAIN.EXE strings (searched for debug,
   warp, select, stage, test, cheat; stage ids reach only START, DEMO, GAME, via `FUN_80052078`). The retail area travel is Magic Wings (item
-  text "[quote removed]"), a player feature. A community debug menu exists outside the disc: the Tomba
-  Club "[quote removed]" GameShark/DuckStation code list for SCUS-94454 by unicorngoulash, carried
+  text "fly to anywhere Tomba has been"), a player feature. A community debug menu exists outside the disc: the Tomba
+  Club "Debug Menu (Press L3 to toggle)" GameShark/DuckStation code list for SCUS-94454 by unicorngoulash, carried
   verbatim in `mstan/Tomba2Recomp` (`mods/sources/tomba2_debug_menu.cht`). It is MIPS written to `0x8000C000` with five
   call sites in the gameplay overlay re-pointed at it; its WARP TOOLS page launches an area/entry transition (issue 0034).
 - Debug menu decode (issue 0034; the payload is evidence only and nothing of it is carried here). The menu keeps its
@@ -148,3 +148,12 @@ port owner or the issue holds the proof.
 - evidence: FUN_8007AAE8 is the only allocator of render records: it pops a LIFO stack (count s16 0x800ED098, cursor 0x800E7E74 walking record pointers) and leaves a0 = 0x800E0000, a1 = the count, a2 = 0x800F0000 and, on success, v1 = the cursor. Records are pushed back by FUN_8007ADDC (despawn class 4, inlined in `Spawn::despawn`), 0x80058230 and inline copies in A00 (3), A04 (2), A05, A07 (2), A0B and OPN; the pool is initialised at 0x8007B140/0x8007B1E4. A despawn followed by a spawn therefore reuses the record just freed. Measured at the area 0 load: 18 records popped at f227, freed and popped by other owners at f228; no drawn record was seen reused inside a scene in about 3000 frames of areas 0, 1, 2 and 8.
 - where: `game/world/render_record_pool.cpp`, `graphics_bind.cpp`
 - gap: none for the allocator; no in-scene respawn of a drawn record has been captured.
+
+## Menus
+
+### T2-M1 — The pause menu and the Options pages
+- status: decompiled
+- deps: none
+- evidence: `docs/notes/pause-and-options-menus.md`. Ghidra C of `PauseMenu_step` (GAME), `GuestUiDraws_pauseMainPage`, `OptionsMenu_step` and its five page draws, `OptionsMenu_commit` and `MenuText_centredColumn` (`decomp_pipeline.py`, 2026-12-08); the strings read from MAIN. Both menus' row counts are immediates (no row table), the pause menu's page is `entry + 3`, and its nine-piece frame is sized for three rows.
+- where: psx-tomba `game/ui/game_menus.cpp` (plan 0078)
+- gap: `OptionsMenu_step` has no Ghidra function object, so its C is checked against the reference sites only; the page draws of Sound and Screen adjust are not needed and not described row by row.

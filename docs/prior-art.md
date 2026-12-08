@@ -90,3 +90,18 @@ split screen, Burning Rangers) but none touches Tomba.
 
 Usable: nothing as code or design. The co-op model is the plan's own (a sidekick who cannot fail, after Tails in
 Sonic 2).
+
+## The game's own menus (psx-tomba plan 0078)
+
+Searched 2026-12-08 (web) for a Tomba! 2 mod or hack that adds rows to the pause menu or the Options pages: none
+exists; Tomba! 2 hacks are cheat codes, the randomizer and translations (the Projects table). Ports of other games
+that put their own options inside the retail menus:
+
+| source | what it gives | used |
+|---|---|---|
+| fgsfdsfgs/perfect_dark (PC port of the n64decomp Perfect Dark decomp) | its port options as an "Extended" entry inside the game's own options menus, drawn by the game's menu dialog code | the model: port rows in the retail menu, in retail style, beside the retail rows |
+| sm64ex (Super Mario 64 PC port fork) | an options menu opened from the game's pause screen, drawn in the game's own font | the model for reaching port options from pause |
+| jkdansereau/goldeneye-pc-port | a separate overlay (F10 / Select) for its options | the opposite choice; ours keeps host and framework options in the RmlUi overlay |
+
+Usable: nothing as code (different engines); the design follows Perfect Dark's: a retail-styled entry in the
+game's own Options leading to the port's rows.
