@@ -225,7 +225,7 @@ function-splitter tables, and `authenticated executable/overlay evidence` cross-
   unrelated to the field's own AREA_TYPE (0): `Engine::areaModeDispatch`'s mode-idx-0 handler (the
   SAME 0x800BF870 selector byte) is the REAL, different, literal address 0x8011534Cu
   (`game/core/engine/`). This call path was never chased further — it doesn't matter for the
-  field tile-grid, and per CLAUDE.md ("[quote removed]") isn't worth force-fixing here.
+  field tile-grid, and per CLAUDE.md ("own it only if reachable") isn't worth force-fixing here.
 - The REAL live callers (found by grepping for existing native call sites, not by walking the
   dispatch tree): `Engine::areaModeDispatch`/`areaModeDispatchFaithful` (mode idx 0 -> typed runtime address dispatch
   0x8011534C, a0=0x800ED018, per-frame STEP) and the still-unowned `FUN_8003DF04` render-state
@@ -273,7 +273,7 @@ palette (bits 8-11)`; palette k is the CLUT row k below the node's +6 CLUT, one 
 
 | area | W x H | CLUT | rows |
 |---|---|---|---|
-| A00 | 36 x 72 | (1008, 250) | 0-29 tile 0x040 alone (palette 0); 30-32 palette 0 cloud tiles 0x044-0x058 and 0x041; 33 tile 0x142 (palette 1), the horizon; 34-35 palette 2; 36-40 palettes 3-5 with an island (0x47A-0x482); 41-71 the 2x2 repeat 0x58B-0x590 (palette 5) |
+| A00 | 36 x 72 | (1008, 250) | 0-29 tile 0x040 alone (palette 0); 30-32 palette 0, the high clouds (tiles 0x044-0x058 over the plain 0x040 and 0x041); 33 tile 0x142 (palette 1), plain sky; 34-35 palette 2, the low cumulus (0x259-0x268 over the plain 0x269 and 0x26A); 36 the sea's horizon (palette 3); 37-40 palettes 3-5 with an island (0x47A-0x482); 41-71 the 2x2 repeat 0x58B-0x590 (palette 5) |
 | A06 | 36 x 36 | (624, 507) | palette 3 fill around a palette 0 band (rows 10-22): the forest wall |
 | A07 | 36 x 72 | (1008, 237) | palette 0 above row 37, a palette 1-4 band to row 42, palette 2 below |
 | A0A, A0B, A0D, A0F | 40 x 72 | (1008, 251/247/236/250) | boss arenas' space, ice and void backdrops |
@@ -281,4 +281,8 @@ palette (bits 8-11)`; palette k is the CLUT row k below the node's +6 CLUT, one 
 
 A00's palette cycle FUN_80115B88 (descriptors 0x80147D84) loads CLUT rows 253, 254 and 255 (descriptors 9-11),
 which are A00's grid palettes 3, 4 and 5: the sea is the grid tiles whose palette the area's cycle animates. Its other
-nine descriptors load rows 210-235, outside the grid's palettes. A00's sky is palette 0, its horizon palettes 1-2.
+nine descriptors load rows 210-235, outside the grid's palettes. A00's sky is palettes 0-2; each sky row's clouds are
+the cells that differ from the row's commonest tile, its plain sky. Two bands, read from the screen at the start
+entry's cliff (2026-12-08): rows 30-32 draw at the top of the view as thin high clouds, rows 34-35 sit just above the
+painted horizon (row 36) as the puffy cumulus. One map repeat is 576 px of the 2304 a turn, so each cloud shows four
+times round the panorama.
