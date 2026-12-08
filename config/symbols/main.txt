@@ -638,6 +638,7 @@ Effect_setKind = 0x80028E10; // type:func
 FireBurst_tick = 0x800330AC; // type:func
 FxSpriteAnchored_animatedQuads = 0x800286CC; // type:func
 PackedMesh_screenQuads = 0x8002847C; // type:func
+Actor_tableSet = 0x800416A8; // type:func
 Actor_animSet = 0x80041718; // type:func
 Actor_animSelect = 0x80041768; // type:func
 Pad_sample = 0x800524B4; // type:func

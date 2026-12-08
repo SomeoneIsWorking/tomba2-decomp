@@ -44,9 +44,28 @@ rows 483-502 are byte-identical in A00, A02 and A06: Charles's texture is reside
 
 The actor animation fields: +0x3C the ANMP, +0x7C the sequence table, +0x46 the current id. `Actor_animSelect`
 (0x80041768, obj, id, blend) does nothing when the id is current, else `Actor_animSet` (0x80041718) writes +0x46,
-clears +0x79 and attaches through `Animation::attach` (0x80077C40), or 0x80077CFC with blend frames. In A02 the
-town's shared ANMP (DAT 0x145A28..0x14D903, 32,476 bytes) loads at 0x801CE228 and every villager (kind 0x15) points
-+0x3C at it; the prior art reads Charles's 15-part body on that set. Outside the towns it is not loaded.
+clears +0x79 and attaches through `Animation::attach` (0x80077C40), or 0x80077CFC with blend frames.
+`Actor_tableSet` (0x800416A8, obj, slot, table) with slot -1 points +0x7C at the resident human sequence table
+0x80017FE8 (239 sequences) and +0x3C at scene slot 4 (`0x800ECF68`); otherwise +0x3C is `0x800ECF58[slot]` and
++0x7C the table given. Slot 4 is 0x801611CC with the same bytes in A00, A02, A03, A05 and A06: Charles's
+animations are resident in every area measured, and only his model and record template are not.
+
+Sequences of 0x80017FE8 that Charles plays: 0x58 (a 10-entry loop; his init and landing, the captive pose), 0x14
+(one-shot; his freed jump's launch) and, from his A02 script, 0x02, 0xB9, 0xBC and 0xC3. The script-side point mover
+`FUN_8007101C` selects 0 near its target and 1 from afar (1 leads into 0's loop) while it walks a body there, and
+`FUN_800707E0` selects 2 on arrival: 0 is the walk and 2 the stand, which psx-tomba's Charles was shown to play. Script op 29 (0x800416F0)
+switches the table: his script selects A02's 0x80139240 before 0x29 and returns to the resident one with -1.
+
+## His A02 actor
+
+Handler `FUN_8011C52C` (A02). State 0 (on its second frame): `recordArrayInit(node, 15, 0x800ECFA4 slot,
+0x801290E0)` (A02.BIN offset 0x20144; a failure marks the node gone), type 9, flags +0xB 0x40, collision box
++0x80..+0x86 = 0xAA, 0x154, 0x80, 0xF0; with sub-kind +3 = 0: Y 0xF858, facing 0x600, `ScriptInterp::init(node,
+0x80139240, 0x8012A214)`, `Actor_tableSet(node, -1, 0)`, `Actor_animSet(node, 0x58, 0)`; +0x7B = 0x29. State 1:
+render flag +1, `Cull::enqueueQueueA` (0x80077E7C), the sub-kind's step (`FUN_8011C2A0` the scripted freed jump,
+`FUN_8011CA78` the talk path), `NodeXform::buildWithOffset` (0x800518FC), +0x29 and +0x2B cleared. State 3
+despawns. `FUN_8011C2A0` ends with `ScriptInterp::step` and `animTick` (0x8004190C); its jump launches at
+vy -0x2800 with gravity +0x380 a frame, velocities 8.8 added to the 16.16 position.
 
 ## Tomba is not an actor Charles can share
 
@@ -72,5 +91,5 @@ through `Collision_snapObjectToTerrain` (0x8004766C).
 
 ## Open
 
-- Charles's retail node: its handler, sequence table and the event flag that spawns it in A02.
-- Which sequence ids of the shared town ANMP are walk, run, jump and hurt for a 15-part body.
+- The event flag that spawns his A02 node.
+- Which resident sequences are his run and hurt.
