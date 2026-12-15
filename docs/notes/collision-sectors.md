@@ -146,6 +146,9 @@ No per-sector camera data. The field camera (`CutsceneCamera_mainFollow` `0x8006
   `-*(s16 *)0x1F8000EE` (1750, `CutsceneCamera_resetFollowAccum`) at angle `G+0x140 + cam+0x52 (0x400) ± cam+0x56
   (0x100)`, the sign by whether Tomba faces along the run (`G+0x56 == G+0x140`) (`CutsceneCamera_rotBuild`
   `0x8006E464`); junction turns and other modes use `0x1F800196` instead;
+  the areas' camera events set that distance as absolute values (A00's render-mode handler near `0x8010D1FC`: -0x514,
+  -0x3E8, -0x7CE, -0x6A4; A01, A05 and A0B likewise), the overlay camera modes of A02, A07 and A0K read it, and scene
+  actors copy it into their scripted camera (`cam+0x6C`, A05 `0x80125404`);
 - eye and target Y from Tomba's y with fixed offsets (`CutsceneCamera_pitch` `0x8006D654`, `CutsceneCamera_heading`
   `0x8006DCF4`); camera mode `G+0x164`, scene override `G+0x61`.
 
