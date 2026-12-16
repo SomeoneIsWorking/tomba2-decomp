@@ -34,6 +34,12 @@ it stays hidden. Showing advances part 0's spin (+16 at `rec + 0xC`).
 from a deck corner (part 0 or the last part, x ± 0xEB) to a fixed anchor at y/z (0xF894, 0x1130) or (0xF736, 0x16AC),
 through `FUN_80134064`.
 
+`FUN_80134064(node, length)` draws one rope under the rotation about X (`ratan2` of the rise) and the deck end the
+caller loaded: a strip along local -y of `length / 0x78` POLY_FT4 quads of 0x78 units and one of the remainder, each
+with the whole art, half its width (`node + 0x6C`) either side of the axis in x, through `FUN_8003B320` with bucket bias
+-8. The art is on the node: tpage `+0x60`, CLUT `+0x62`, the four corner UVs `+0x64`..`+0x6A`; the packet is raw
+(GP0 0x2D, colour 0x80).
+
 ## `FUN_8013FAE0` (`Ground_cellVisible`)
 
 The ground grid's own visibility test, called by `Ground_gatherCells` `0x8013F4DC` for each cell its view triangle
