@@ -15,3 +15,7 @@ LavaFloor_draw = 0x801311FC; // type:func
 A01_sceneryWalker = 0x80132358; // type:func
 FlameRiser_tick = 0x8012E014; // type:func
 Flame_tick = 0x8012E1B4; // type:func
+Chain_lightCorners = 0x80128864; // type:func
+Chain_drawPieces = 0x80128B08; // type:func
+Chain_draw = 0x80129114; // type:func
+QuadRtptSubmit_a01 = 0x80133F38; // type:func
