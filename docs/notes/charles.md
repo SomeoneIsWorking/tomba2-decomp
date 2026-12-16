@@ -150,6 +150,28 @@ faces after each step: A02 `FUN_801258A4`, A07 `FUN_8012EE08` and A0K `FUN_80117
 (0, G+0x62, 0) at 0x1F8000C0; a 64-column grid of 512-unit cells lists 0x30-byte faces, those with bit 0x8000 of +4
 walls, and the table set follows the room (0x800BF816/817). A03's tick drives the trolley Tomba rides and has none.
 
+## Tomba's grab, junction turns and swim, for a second actor
+
+- **Grab.** `ActorTomba_type7Interact` (`0x800235A0`, a0 actor, a1 enemy) = the body contact classify
+  `FUN_8001F40C` (actor, enemy, 1) then `FUN_8001FF7C` (actor, enemy, side, 1 or 4 when actor+0x164 is 0xC), both
+  `a0`-relative. Only the resident-walk areas call it: A00's collider walk `FUN_801130C4` for kind 7, A04's
+  `FUN_8010F1CC` for kind 0x27. With +0x144 = 1, enemy +0 free of 0x18, side < 2 and actor+0x61 bit 0 clear,
+  `FUN_8001FF7C` calls `Tomba_biteStart` (enemy, 1, 3, 0x1E); the damage branch runs only with actor+0x16E nonzero.
+- **`Tomba_biteStart`** (`0x8001FDB4`, a0 enemy, a1 hold, a2 mode, a3 pose; frame 0x30) addresses G
+  (`lui 0x800E; addiu 0x7E80`). Grab: G+0x78 = hold & 0xF, +0x144 = 2, +4 = 1, +0x58 = 0, +5 = mode, +6 = 0,
+  `FUN_80054D14`(G, pose, 0 if +0x46 is 0xE5 else 4), `FUN_80053D0C`(G); enemy +0 = 2, +4 = 2, +5 = 1, +6 = 0;
+  G+0x10 = enemy; `FUN_800312D4`(7, G+0x2C, -0x14). Bounce (G+0x46 = 0xE5, hold >= 0, mode != 0x10): enemy +0 = 2,
+  +4 = 2, +5 = 2, +6 = 0, +0x2B = (`0x1F80009C` + 0x800) >> 4; G+5 = 2, +6 = 1, +7 = 0, +0x145 = 1, +0x144 = 0,
+  +0x29 = 0; `FUN_80053D0C`; sound 0x1D; +0x58 = 0; `FUN_80054D14`(G, 0x13, 2); `FUN_800538E0`(G, G+0x2C, 0) unless
+  +0x181 (then cleared); `FUN_80031470`(1, {x, y + G+0x62, z}, 0, G+0x56); sound (0xD, -6, 0); returns 1.
+  Modes 3 and 0x10 (hold, carry, `FUN_800537B8` throw) are `a0`-relative.
+- **Modes 10 and 11** are the junction turns (`collision-sectors.md`), not climbs. The climbs on vines, poles and
+  ropes take their climbable (G+0x158) in each overlay's collider walk, e.g. A00 `FUN_8011334C`, `FUN_8010C290`.
+- **Swim.** Mode 0x1D is each swim area's overlay routine (A00 `FUN_8010A7F8`, A06 `FUN_80112838`, A08 `FUN_801100F4`,
+  A0E `FUN_8010AB24`); it reads only its actor, the pad words and scratch temporaries, and bobs at the surface
+  `0x1F80019E` (`FUN_8010A33C` in A00). The swim starts: A00 `0x801140D0`, A06 `0x80110DD0` (with 0x800BFE56 bit
+  0x40), A08 `0x8010F110`, A0E `0x8010A3DC`.
+
 ## Open
 
 - Which resident sequences are his run and hurt.
