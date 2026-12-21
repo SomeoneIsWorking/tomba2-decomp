@@ -45,6 +45,11 @@ tag `row | 0x80` at +3 (MAIN rows keep the bare row).
   `0x8011C19C` (the same, unconditionally), `0x8011DFEC` (0x201 at the parent's place), `0x80122A2C` (0x203 with the
   height from parent +0x6A), `0x80123A48` (0x201 into parent +0x14). The other calls of `0x8003116C` with a flame
   kind sit in `0x801222FC` (0x203), `0x801236CC` (0x202) and at `0x80123AB8` (0x202); `0x80120200` spawns 0x204.
+- **The crawling fire slime** is the parent of the 0x203 flame (tag 0x83): its tick `0x801222FC` sets +0x6A to 0xA0 once,
+  so its flame keeps scale 0x100 by 0xA0 (the update never re-rolls that tag), and moves it by its own +0x72 as it
+  squashes. A flame wider than it is tall, as the cells are.
+- **The pillar over the lava** is `0x801236CC` with its own tag 1 or 3: a 0x202 flame of sub-kind 2, the large cell at
+  twice its height (tag 0 hangs a 0x201).
 - **Not fire: the bubble**, kind 0x200, `0x8012E014`, spawned every 1-8 ticks by the area controller `0x80111410`
   (while `0x800BF873` and `0x800BF816` are clear) at x 0x4E0A + 0..0x3FF, y -6000, z 8000 + 0..0x7FF, rising 0x1A a tick
   with x/z drift of -16..+15 to y -0x1A0E, then popping. Drawn by `0x800288AC` (camera-facing: the update copies the
