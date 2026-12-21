@@ -93,6 +93,9 @@ Directory entry (0x3C bytes), with the image offset each summary field comes fro
 | +0x38 | u32 drawn `AP %7d` | 0x04 (`0x800BF874`) |
 
 `CardBrowser_drawSave` (`0x8018C790`) draws one entry; `NEW` marks a free block.
+`0x8018D418(browser)` draws every page's caption (definition 0x34 Load, 0x35 Save), the button prompts and their four
+labels, a dark strip behind them, and in bucket 6 the footprint pattern: definition 0xEE (load) or 0xEF (save), 48x48,
+seven across and five down from (24, 24).
 
 ## Loading a save
 

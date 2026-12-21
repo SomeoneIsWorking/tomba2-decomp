@@ -12,7 +12,9 @@ Every text drawer of `MAIN.EXE` samples the 4bpp page at (960, 256), DR_TPAGE 0x
 | 40-119 | 8x16, 32 a row | text font, cell = ASCII - 0x20; row 3 (v 88) starts circle, cross, triangle, square |
 | 120-151 | 16x16, 16 a row | icons: circle, cross, triangle, square, 8 arrows, diamond, club, heart, spade; row 1 `!?`, `!!`, (c), marks |
 | 152-175 | 8x8, 32 a row | a third, unshadowed font in indices 1-5; nothing draws it (see below) |
-| 176- | | pre-drawn words (Items, Event, Status, Help, Load, Save) and digits |
+| 176-191 | 16 high | pre-drawn words: Items u 0, Event 56, Status 120, Help 184 (indices A-E down each letter, rim F) |
+| 192-207 | 16 high | popup art in CLUT 0x7C7E: `+` u 0, 1 at 8 to 9 at 136, 0 at 152 (16 wide; indices 1-5, rim 7), `Full!!` 168 (32 wide; its marks 8, 9, B, rim A) |
+| 208-223 | 16 high | Load u 0, Save u 48, as the words above |
 
 The two letter fonts draw ASCII 0x5C as the yen sign and 0x2A as the reference mark; the 8x16 font's 0x5F is blank.
 Glyphs are CLUT index 1 with indices 3, 4 and 5 on their edges, over a shadow in index 6 one texel right and below. The
@@ -51,6 +53,14 @@ needs.
   pairs go through the token table at 0x800A55E0 ({string, u16 code}, stride 8). Each glyph is an 8x8 SPRT (code 0x75)
   at u = (code & 31) * 8, v = ((code & 0xFFF) >> 5) * 8: the small font. A code with bit 15 adds a mark at
   (56 or, with bit 12, 64; 64).
+
+- `emitSegmentLayout` (`FUN_8004EB94`: string, y) draws one line of a message box (`FUN_8004FB4C`), centred on x 160: codes
+  are the small font's cells, 0xF0-0xF7 set the colour, 0xFB advances, 0xFF ends; one SPRT_8 (code 0x75) a glyph in
+  bucket 3, then a DR_TPAGE.
+- `FUN_80039F4C` draws an area's name on its row of stakes: one FT4 a letter, the 8x16 font's cell, CLUT 0x7DFF, projected with
+  its stake.
+- The popups are sprite definitions drawn by `FUN_8007E1B8`: the AP popup `FUN_80071DFC`, `Full!!` `FUN_80072308`, the label
+  `FUN_80072898` (definition 0x69 + digit, 9 apart). Game Over! is one FT4 of page (384, 0) at (0, 176), 104x16, CLUT 0x29DE.
 
 ## The token table (0x800A55E0)
 

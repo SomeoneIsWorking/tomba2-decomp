@@ -59,6 +59,22 @@ tag `row | 0x80` at +3 (MAIN rows keep the bare row).
   outline), so it swells and fades out over six ticks. Checked 2026-12-08 at the pipe area (`warp 1/13`, Tomba at
   x 21400), where its place lies under the area's pink surface.
 
+## A01's flying pigs' flames
+
+Not effect nodes: 0x108-byte objects whose +0x18 is their draw, `0x8012E868`. It projects the place (+0x2E, +0x32,
++0x36, s16) through the scene camera (DQA 6, bias 0), scales by the u16 pair at +0x60 and stamps the record list the
+script byte at +0x64 (next at +0x68) picks in the frame table +0x6C. The records are the small flames' cells: page
+(960, 0), CLUT 0x3F3F, 64x64, shaded 0x404040.
+
+- **The flame a pig carries**: update `0x80133D74`, spawned by `0x8011638C`. Scale fixed at 0x30 by 0x80, table
+  `0x80138B94`, script `0x80138BB4`; it follows the part matrix +0xD8 of its parent (+0x10).
+- **Its breath**, a cone of puffs from the mouth: update `0x80133958` with tag (+3) 0, one spawned a tick by
+  `0x80133CAC(tag, parent, place, velocity)` from the pig's ticks (`0x80117E54`, `0x80118EB4`, `0x80119300`, `0x80119B68`).
+  Each lives five drawn ticks: +6 counts what is left, both scales grow by 0x19 a tick from 0, y drops by 8 times +6 a
+  tick on top of the velocity. Table `0x80138B6C`, script `0x80138B8C` entered at a random byte.
+- **Not fire: tag 1** of the same update, a round 32x32 puff in CLUT 0x383F (pink) sprayed every four ticks by
+  `0x8011C998`, drawn by `0x8012E974` through the scaled-sprite writer (records `0x80137BEC`, bias -50).
+
 ## A06's blue fire
 
 The only other overlay row whose draw is `0x800286CC` (every overlay's data scanned for `{update, 0x800286CC}` pairs

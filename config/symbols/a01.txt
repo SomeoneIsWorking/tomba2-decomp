@@ -2,6 +2,8 @@
 PipeArea_tombaTick = 0x8010C7BC; // type:func
 SteamVent_tombaContact = 0x8010D90C; // type:func
 TombaContacts_loop = 0x8010F40C; // type:func
+PigFlame_draw = 0x8012E868; // type:func
+PigPuff_draw = 0x8012E974; // type:func
 SteamVent_spawn = 0x80133574; // type:func
 LitModelEmitter_gt3 = 0x801316A8; // type:func
 LitModelEmitter_gt4 = 0x80131BB0; // type:func
@@ -18,4 +20,7 @@ Flame_tick = 0x8012E1B4; // type:func
 Chain_lightCorners = 0x80128864; // type:func
 Chain_drawPieces = 0x80128B08; // type:func
 Chain_draw = 0x80129114; // type:func
+PigBreath_tick = 0x80133958; // type:func
+PigBreath_spawn = 0x80133CAC; // type:func
+PigFlame_tick = 0x80133D74; // type:func
 QuadRtptSubmit_a01 = 0x80133F38; // type:func

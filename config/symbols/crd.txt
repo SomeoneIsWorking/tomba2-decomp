@@ -8,6 +8,7 @@ CardSave_write = 0x8018B478; // type:func
 CardDir_scan = 0x8018BA68; // type:func
 CardPort_infoLoad = 0x8018BF74; // type:func
 CardBrowser_drawSave = 0x8018C790; // type:func
+CardBrowser_drawHeader = 0x8018D418; // type:func
 CardBrowser_buildList = 0x8018D74C; // type:func
 CardBrowser_listScroll = 0x8018DB28; // type:func
 CardCheck_step = 0x8018DC2C; // type:func
