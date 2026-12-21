@@ -48,6 +48,13 @@ copies on the GPU): area 10's clear relies on area 12 being cleared first.
 task slot 1; flag 1 returns without waiting and without the RNG stamp. `FUN_80044F58` reads its set and mode from
 sm[0x6E]/sm[0x6D], not from its argument registers; in mode 0 it ends by setting the load flag and closing its task.
 
+- `FUN_80107AFC` (1-4, the door corridor): 0 `FUN_801079AC` builds the scene and the load is requested, 1 in from black
+  (31 frames), 2 waits for the load flag, 3 out to white (31 frames), 4 done. So the walk lasts as long as the read.
+  Types 1 and 2 spawn effect 0x19 (update `FUN_8002C920`, draw `FUN_8002CD18`), 3 and 4 spawn 0x23 (`FUN_80033278`,
+  `FUN_8002D65C`), a climb whose camera `FUN_8006EF38` orbits. Effect 0x19 spawns a pair of torches (0x1A) every 32
+  frames and lets its light (+0x5C, z) hang ahead while the load flag is clear; once it is set no torch follows and the
+  light closes in by 0x42 a frame.
+
 ## The effects
 
 - `FUN_8003E264`: five 64-wide sprites, 15-bit pages of the displayed buffer (`0x1F800135` picks it), redrawn
