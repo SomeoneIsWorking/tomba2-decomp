@@ -14,3 +14,5 @@ Read live in A00 (entry 0, the village's hill) on 2026-12-02.
 - **Not the only pairs.** Other back-to-back pairs in the same ground data carry other cutout art: a foliage card
   (CLUT 0x2F72, page 0xB, u 72-141 v 96-159), a pole with rungs and an oar (CLUT 0x3EF3 and 0x3D73, page 0xB) and a
   rope ladder (CLUT 0x3032, page 0xC). The pairing alone does not mark a fence; the art does.
+- **Rope ladder pieces.** 63 texels wide (u 192-254) for each piece; the top piece narrows with the rope, its UVs
+  (233,40), (254,103), (216,40), (192,102), so an art's corners need not be its bounding box's.
