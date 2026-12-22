@@ -24,3 +24,5 @@ PigBreath_tick = 0x80133958; // type:func
 PigBreath_spawn = 0x80133CAC; // type:func
 PigFlame_tick = 0x80133D74; // type:func
 QuadRtptSubmit_a01 = 0x80133F38; // type:func
+HangingPulley_tickA = 0x80126C1C; // type:func
+HangingPulley_tickB = 0x80126D50; // type:func

@@ -4,3 +4,4 @@ OverlayGroundGt3Gt4_gt3 = 0x801246A4; // type:func
 OverlayGroundGt3Gt4_gt4 = 0x8012496C; // type:func
 UnlitModelEmitter_gt3 = 0x80124DB8; // type:func
 UnlitModelEmitter_gt4 = 0x80125100; // type:func
+SandPit_tick = 0x80118590; // type:func

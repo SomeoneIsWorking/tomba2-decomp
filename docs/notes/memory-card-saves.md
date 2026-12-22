@@ -55,6 +55,12 @@ Every async card op is finished by testing the four SwCARD events in that order:
 | +0x51 | op delay: open/read/write run once it passes 6 |
 | +0x5A | retry count |
 
+The pages, by +0x00: 0 check, 1 slot, 2 and 3 read the port, 4 format question, 5 formatting, 16 formatted, 6 save list,
+7 save question, 8 saving, 9 saved (30 frames), 10 load list, 11 load question, 12 loading, 13 loaded (30 frames), 14 a
+message ended by a button (then page +0x03), 15 a failure held +0x50 frames, then the check. Two texts, the message
+(+0x0C buffer, +0x18 its id) and the top line (+0x10, +0x1A), copy strings by id from the pointer table `0x800A2854`; id
+-1 is an empty buffer. `CardBrowser_draw` prints both.
+
 `CardMenu_step` (`0x8007BE18`) switches on sm[0x50]: 0 `CardBrowser_init(mode)` (sets sm[0x50] = 1, list and file
 buffers), 1 `CardBrowser_step`, 2 cancel (sm[0x6B] = 1), 3 sm[0x6B] = 2, 4 sm[0x6B] = 7 (load done),
 5 sm[0x6B] = 9 (save done, mode bit 7). Each resets sm[0x50] to 0.
