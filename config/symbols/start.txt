@@ -1,1 +1,2 @@
 // start: no names yet.
+StartBinStage_runNative = 0x8010649C; // type:func

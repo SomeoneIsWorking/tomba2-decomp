@@ -1,3 +1,5 @@
 // demo: names from our own RE (psx-tomba guest-address index, overrides and header constants).
 Demo_s2SubMachine = 0x8010696C; // type:func
 Demo_s3SubMachine = 0x80106AC4; // type:func
+Demo_stageMain = 0x801062E4; // type:func
+demo_menu_machine = 0x80106F80; // type:func

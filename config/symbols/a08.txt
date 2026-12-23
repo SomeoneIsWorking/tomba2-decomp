@@ -5,3 +5,6 @@ OverlayGt3Gt4_gt3 = 0x80140FBC; // type:func
 OverlayGt3Gt4_gt4 = 0x801411D8; // type:func
 TombaTick_floor = 0x8010B328; // type:func
 Waterfall_tombaContact = 0x8010D334; // type:func
+RainStreaks_draw = 0x80116904; // type:func
+beh_a08_cutsceneDirector = 0x80127C58; // type:func
+beh_a08_scene_actor = 0x801280D0; // type:func

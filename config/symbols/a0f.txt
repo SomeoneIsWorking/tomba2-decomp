@@ -11,3 +11,4 @@ EvilPig_caught = 0x8010FE34; // type:func
 EvilPig_nextAttack = 0x8010E63C; // type:func
 PigBag_catch = 0x801192C8; // type:func
 Arena_weaponPass = 0x8010A47C; // type:func
+BossFight_pigTick = 0x801123F0; // type:func
