@@ -1,3 +1,11 @@
 // a03: names from our own RE (psx-tomba guest-address index, overrides and header constants).
 UnlitModelEmitter_gt3 = 0x80110094; // type:func
 SubdividedGround_draw = 0x80110290; // type:func
+Ride_tombaTick = 0x80109024; // type:func
+Ride_poseTomba = 0x80109870; // type:func
+Ride_draw = 0x8010B328; // type:func
+Ride_trackAt = 0x8010C060; // type:func
+Ride_atGoal = 0x8010E820; // type:func
+Ground_prepass = 0x8010E964; // type:func
+Ground_gatherCells = 0x8010EC34; // type:func
+Ground_drawCells = 0x801109D4; // type:func
