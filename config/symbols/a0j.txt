@@ -3,3 +3,5 @@ UnlitModelEmitter_gt3 = 0x8010A3AC; // type:func
 UnlitModelEmitter_gt4 = 0x8010A69C; // type:func
 UnlitModelEmitter_gt3_8010AB20 = 0x8010AB20; // type:func
 UnlitModelEmitter_gt4_8010ADC4 = 0x8010ADC4; // type:func
+Ground_gatherCells = 0x8010B420; // type:func
+Ground_drawCells = 0x8010AA20; // type:func

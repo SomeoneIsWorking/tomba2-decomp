@@ -6,3 +6,6 @@ OverlayGt3Gt4_gt4 = 0x80112FBC; // type:func
 StrMovie_play = 0x80112660; // type:func
 g_EndMovies = 0x8011A6AC; // 12-byte {path, staging, frames}: END.STR, LOGO.STR
 TileGridLayer_emitA0l = 0x8010BE30; // type:func
+Ground_gatherCells = 0x8010B61C; // type:func
+Ground_drawCells = 0x8010B0B8; // type:func
+Ground_gatherRow = 0x8010B4EC; // type:func

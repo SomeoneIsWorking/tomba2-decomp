@@ -30,3 +30,7 @@ SwayModelEmitter_cueGt3 = 0x8012F8D8; // type:func
 SwayModelEmitter_cueGt4 = 0x8013000C; // type:func
 SwayModelEmitter_swayGt3 = 0x80130838; // type:func
 SwayModelEmitter_scrollGt4 = 0x80130D9C; // type:func
+Ground_gatherCells = 0x8012F188; // type:func
+Ground_cellVisible = 0x8012F864; // type:func
+g_GroundViewGroup = 0x80139000; // type:u8
+g_GroundCellBits = 0x80138FFC; // type:u32

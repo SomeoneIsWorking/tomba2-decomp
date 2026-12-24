@@ -1,1 +1,3 @@
 // a0k: no names yet.
+Ground_gatherCells = 0x80116E68; // type:func
+Ground_drawCells = 0x80115F1C; // type:func

@@ -20,3 +20,5 @@ PigBag_pull = 0x80116D58; // type:func
 PigBag_catch = 0x80116FC8; // type:func
 PigBag_tick = 0x801179C0; // type:func
 EvilPig_captured = 0x80116998; // type:func
+Ground_gatherCells = 0x80110CF8; // type:func
+Ground_drawCells = 0x8011024C; // type:func

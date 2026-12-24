@@ -1,3 +1,5 @@
 // a0g: names from our own RE (psx-tomba guest-address index, overrides and header constants).
 UnlitModelEmitter_gt3 = 0x8010BC40; // type:func
 UnlitModelEmitter_gt4 = 0x8010BF28; // type:func
+Ground_gatherCells = 0x8010CCDC; // type:func
+Ground_drawCells = 0x8010C2A4; // type:func

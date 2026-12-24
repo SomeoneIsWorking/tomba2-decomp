@@ -7,3 +7,5 @@ LitModelEmitter_gt4 = 0x8012D2B4; // type:func
 TileGridLayer_emitRowLead = 0x8012F938; // type:func
 OverlayGt3Gt4_gt3 = 0x801311D0; // type:func
 OverlayGt3Gt4_gt4 = 0x801313A0; // type:func
+Ground_gatherCells = 0x8012E610; // type:func
+Ground_drawCells = 0x8012DA14; // type:func

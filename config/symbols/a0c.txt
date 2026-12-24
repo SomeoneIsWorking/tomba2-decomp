@@ -12,3 +12,5 @@ EvilPig_tick = 0x80110FE8; // type:func
 PigBag_catch = 0x80116040; // type:func
 PigBag_tick = 0x80116A38; // type:func
 Arena_weaponPass = 0x8010B174; // type:func
+Ground_gatherCells = 0x8011478C; // type:func
+Ground_drawCells = 0x80113DB4; // type:func

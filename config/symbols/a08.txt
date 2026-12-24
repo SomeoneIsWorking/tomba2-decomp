@@ -8,3 +8,5 @@ Waterfall_tombaContact = 0x8010D334; // type:func
 RainStreaks_draw = 0x80116904; // type:func
 beh_a08_cutsceneDirector = 0x80127C58; // type:func
 beh_a08_scene_actor = 0x801280D0; // type:func
+Ground_gatherCells = 0x8012AEC0; // type:func
+Ground_drawCells = 0x8012A7CC; // type:func

@@ -4,3 +4,5 @@ LitModelEmitter_gt4 = 0x8013590C; // type:func
 TombaTick_coldField = 0x8010A854; // type:func
 IceCrust_step = 0x8012E454; // type:func
 IceCrust_addLayer = 0x8012E340; // type:func
+Ground_gatherCells = 0x80136788; // type:func
+Ground_drawCells = 0x8013606C; // type:func

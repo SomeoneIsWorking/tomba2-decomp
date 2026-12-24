@@ -15,3 +15,5 @@ PigBag_catch = 0x80116350; // type:func
 PigBag_tick = 0x80116D48; // type:func
 Arena_weaponPass = 0x80109F44; // type:func
 UnlitModelEmitter = 0x80113AEC; // type:func
+Ground_gatherCells = 0x80114D30; // type:func
+Ground_drawCells = 0x80114320; // type:func
