@@ -19,6 +19,7 @@ CollisionResolve_cylinderResolve = 0x80023D48; // type:func
 CollisionResolve_landOnObjectTop = 0x8002423C; // type:func
 ActorTomba_probePoint = 0x80024548; // type:func
 interact_scan = 0x80024794; // type:func
+WeaponStrip_step = 0x800251F0; // type:func
 Engine_sceneEventFifo = 0x80025588; // type:func
 GuestUiDraws_footGauge = 0x80025744; // type:func
 GuestUiDraws_vitalityGauge = 0x80025934; // type:func

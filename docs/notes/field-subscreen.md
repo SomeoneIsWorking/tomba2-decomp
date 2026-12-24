@@ -71,3 +71,9 @@ and then one string in the 8x8 font at (0x28, 0xBF), colour 0x12, bucket 0x61. N
 `+0x20`: kind 0, 1 or 2 (`0x800A3A6C`, `0x800A3A70`, `0x800A3A74`) or 4, the selected item's note
 (`g_ItemText[id] + 8`). The font's CLUT rows read on this screen: 0x12 grey, 0x13 dark brown, 0x16 white, 0x11 yellow,
 0x10 pink.
+
+## The weapon strip
+
+`WeaponStrip_step` (`FUN_800251F0`) turns the weapons on L1 (`0x0400`) and R1 (`0x0800`) in the field. The ring is at `0x8009D284`: ten
+`{s16 item, s16}` entries, items 0 to 9 in order. It lists those whose count (`0x800BFAB4 + item`) is not zero and does nothing with fewer than
+two. The weapon in hand is `0x800BF88C`, copied to `0x800E7EEC`.
